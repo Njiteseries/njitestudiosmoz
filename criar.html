@@ -10,7 +10,7 @@ label{color:#d4af37;font-weight:bold;display:block;margin:18px 0 8px}
 input,select,textarea{width:100%;box-sizing:border-box;padding:16px;border:2px solid #d4af37;border-radius:14px;background:#111;color:#fff;font-size:16px}
 .btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-weight:bold;font-size:16px;margin-top:20px;text-align:center;text-decoration:none;box-sizing:border-box}
 #roteiro{border:2px solid #d4af37;border-radius:14px;padding:16px;background:#111;margin-top:20px;display:none;white-space:pre-line}
-#gerar{display:none}
+#gerar{display:none;text-align:center}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
 footer{color:#888;text-align:center;margin-top:20px}
@@ -25,39 +25,55 @@ footer{color:#888;text-align:center;margin-top:20px}
 </select>
 
 <label>Nome da tua novelinha</label>
-<input id="nome" placeholder="Ex: O Segredo da Banana">
+<input id="nome" placeholder="Ex: O Meu Maior Medo">
 
 <label>Conta a tua ideia</label>
-<textarea id="ideia" rows="4" placeholder="Ex: Uma banana rica apaixona-se por uma laranja pobre..."></textarea>
+<textarea id="ideia" rows="4" placeholder="Conta a tua ideia aqui..."></textarea>
 
 <label>Personagens (separa por vírgula)</label>
-<textarea id="personagens" rows="3" placeholder="Ex: Banana Bento, Laranja Lúcia, Maçã Má"></textarea>
+<textarea id="personagens" rows="3" placeholder="Ex: Saúda, Jorge, Fato"></textarea>
 
-<button class="btn" onclick="criar()">✨ Criar Roteiro Grátis</button>
+<button type="button" class="btn" id="botaoRoteiro">✨ Criar Roteiro Grátis</button>
+
 <div id="roteiro"></div>
 
 <div id="gerar">
-<p style="text-align:center">🎥 O teu episódio tem <b>4 cenas de 15 segundos</b>.<br>Para gerar o vídeo, escolhe um plano:</p>
+<p>🎥 O teu episódio tem <b>4 cenas de 15 segundos</b>.<br>Para gerar o vídeo, escolhe um plano:</p>
 <a class="btn" href="planos.html">🎬 Gerar Vídeo do Episódio</a>
-<p style="text-align:center;color:#d4af37">Básico Diário 3.80 USD • Criador Semanal 12.70 USD • Pro Mensal 31.80 USD</p>
+<p style="color:#d4af37">Básico Diário 3.80 USD • Criador Semanal 12.70 USD • Pro Mensal 31.80 USD</p>
 </div>
 
 <footer>NJITE STUDIO © 2026</footer>
 <div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
 
 <script>
-var p=new URLSearchParams(location.search).get('personagem');
+var params=new URLSearchParams(window.location.search);
+var p=params.get('personagem');
 if(p){
   document.getElementById('personagens').value=p;
   var frutas=['Banana Bento','Laranja Lúcia','Maçã Má','Morango Mia'];
   var animais=['Cão Boby','Gata Mia','Galinha Gigi','Leão Rei'];
   var objectos=['Urso Tedy','Carro Vrum','Telefone Telo','Guitarra Gita'];
-  if(frutas.includes(p))document.getElementById('tipo').value='Frutas';
-  if(animais.includes(p))document.getElementById('tipo').value='Animais';
-  if(objectos.includes(p))document.getElementById('tipo').value='Objectos';
+  if(frutas.indexOf(p)>-1){document.getElementById('tipo').value='Frutas';}
+  if(animais.indexOf(p)>-1){document.getElementById('tipo').value='Animais';}
+  if(objectos.indexOf(p)>-1){document.getElementById('tipo').value='Objectos';}
 }
-function criar(){
-  var nome=document.getElementById('nome').value||'Minha Novelinha';
-  var ideia=document.getElementById('ideia').value||'Uma história cheia de emoção.';
-  var pers=document.getElementById('personagens').value||'Personagem principal';
+document.getElementById('botaoRoteiro').addEventListener('click',function(){
+  var nome=document.getElementById('nome').value;
+  var ideia=document.getElementById('ideia').value;
+  var pers=document.getElementById('personagens').value;
+  if(nome==''){nome='Minha Novelinha';}
+  if(ideia==''){ideia='Uma história cheia de emoção.';}
+  if(pers==''){pers='Personagem principal';}
   var texto='🎬 '+nome+'\n👥 '+pers+'\n\n'+
+  'Cena 1 (0-15s): '+ideia+'\n\n'+
+  'Cena 2 (15-30s): Surge um problema inesperado e tudo muda.\n\n'+
+  'Cena 3 (30-45s): A verdade vem à tona, com muita emoção.\n\n'+
+  'Cena 4 (45-60s): Final surpreendente. Continua no próximo episódio...';
+  var r=document.getElementById('roteiro');
+  r.textContent=texto;
+  r.style.display='block';
+  document.getElementById('gerar').style.display='block';
+});
+</script>
+</body></html>

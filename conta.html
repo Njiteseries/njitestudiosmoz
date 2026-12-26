@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conta - NJITE STUDIO</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
+h1{color:#d4af37}
+.card{border:2px solid #d4af37;border-radius:14px;padding:20px;margin:16px 0;background:#111;text-align:left}
+.btn{display:block;padding:16px;background:#d4af37;color:#000;border-radius:14px;font-weight:bold;text-decoration:none;margin:12px 0}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
+.menu a{color:#fff;text-decoration:none}
+.menu a.ativo{color:#d4af37}
+</style></head><body>
+<h1>👤 Minha Conta</h1>
+<div class="card">
+<p><b>Plano:</b> Grátis</p>
+<p><b>Episódios grátis:</b> <span id="creditos">1</span></p>
+<p><b>Histórias criadas:</b> <span id="total">0</span></p>
+</div>
+<a class="btn" href="planos.html">💎 Ver Planos e Preços</a>
+<a class="btn" href="criar.html">🎬 Criar Episódio</a>
+<div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a class="ativo" href="conta.html">Conta</a></div>
+<script>
+let lista=JSON.parse(localStorage.getItem("historias")||"[]");
+document.getElementById("total").textContent=lista.length;
+</script></body></html>

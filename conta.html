@@ -4,89 +4,131 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Conta - NJITE STUDIO</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 18px 100px}
-.logo{text-align:center}.logo h1{color:#d4af37;letter-spacing:4px;margin:6px}.logo p{color:#d4af37;letter-spacing:3px;font-size:12px}
-h2{color:#d4af37;text-align:center}label{color:#d4af37;font-weight:bold}
-input,select{width:100%;padding:15px;margin:8px 0 16px;border:2px solid #d4af37;border-radius:13px;background:#111;color:#fff;font-size:16px}
-.senha{position:relative}.olho{position:absolute;right:8px;top:14px;background:none;border:0;font-size:22px}
-.btn{width:100%;padding:17px;background:#d4af37;color:#000;border:0;border-radius:15px;font-size:18px;font-weight:bold;margin:8px 0}
-.btn2{width:100%;padding:15px;background:#000;color:#d4af37;border:2px solid #d4af37;border-radius:15px;font-size:16px;font-weight:bold;margin:8px 0}
-.caixa{border:2px solid #d4af37;background:#111;border-radius:17px;padding:20px;line-height:1.8;margin-top:18px}
-.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #d4af37}
-.menu a{color:#fff;text-decoration:none;font-size:14px}.menu a.ativo{color:#d4af37}footer{text-align:center;color:#888;margin-top:26px}
+body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
+h1{color:#d4af37}
+.opcoes{display:flex;gap:10px;margin:20px 0}
+.opcao{flex:1;padding:16px;border:2px solid #d4af37;border-radius:14px;background:#111;color:#fff;font-weight:bold;font-size:16px}
+.activa{background:#d4af37;color:#000}
+label{color:#d4af37;font-weight:bold;display:block;margin:18px 0 8px;text-align:left}
+input{width:100%;box-sizing:border-box;padding:16px;border:2px solid #d4af37;border-radius:14px;background:#111;color:#fff;font-size:16px}
+.btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-weight:bold;font-size:16px;margin-top:20px;text-decoration:none;box-sizing:border-box}
+.vermelho{background:#8b0000;color:#fff}
+.card{border:2px solid #d4af37;border-radius:14px;padding:24px;background:#111;margin-top:20px}
+.email{color:#d4af37;font-weight:bold;word-break:break-all}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
+.menu a{color:#fff;text-decoration:none}
+footer{color:#888;margin-top:20px}
 </style></head><body>
-<div class="logo"><div style="font-size:46px">🎥🪶</div><h1>NJITE</h1><p>STUDIO<br>CINEMA • VÍDEO • HISTÓRIAS</p></div>
+<h1>👤 Minha Conta</h1>
 
 <div id="formulario">
-<h2>Criar Minha Conta</h2>
-<label>Nome Completo</label><input id="nome" placeholder="Ex: Saúda Saide">
-<label>E-mail</label><input id="email" type="email" placeholder="Ex: nome@gmail.com">
+<div class="opcoes">
+<button type="button" class="opcao activa" id="btnCriar" onclick="mostrarCriar()">Criar Conta</button>
+<button type="button" class="opcao" id="btnEntrar" onclick="mostrarEntrar()">Entrar</button>
+</div>
+
+<div id="criar">
+<label>Nome Completo</label>
+<input id="nomeCriar" placeholder="Ex: Saúda Saide">
+<label>Email</label>
+<input id="emailCriar" type="email" placeholder="Ex: saudasaide@email.com">
 <label>Palavra-passe</label>
-<div class="senha"><input id="pass" type="password" placeholder="Mínimo 6 caracteres"><button class="olho" onclick="ver('pass')">👁️</button></div>
-<label>Confirmar Palavra-passe</label>
-<div class="senha"><input id="pass2" type="password" placeholder="Repete a palavra-passe"><button class="olho" onclick="ver('pass2')">👁️</button></div>
-<label>Escolhe o plano</label>
-<select id="plano">
-<option>Básico - 3,80 USD/mês - 5 vídeos</option>
-<option>Criador - 12,70 USD/mês - 20 vídeos</option>
-<option>Pro - 31,80 USD/mês - 50 vídeos</option>
-</select>
-<button class="btn" onclick="criar()">✨ Criar Minha Conta</button>
-<button class="btn2" onclick="entrar()">Já tenho conta: Entrar</button>
-<button class="btn2" onclick="esqueci()">Esqueci a palavra-passe</button>
-<div class="caixa">Depois de criar a conta, escolhe o plano e paga por <b>M-Pesa, e-Mola ou USDT</b>.<br>
-📱 e-Mola e WhatsApp: <b>876 447 578</b><br>📱 M-Pesa: <b>840 442 893</b><br>👤 Sauda Saide<br>
-⚠️ Confirma o nome antes de meter o PIN e manda o comprovativo no WhatsApp.</div>
+<input id="senhaCriar" type="password" placeholder="Cria uma palavra-passe">
+<label>Confirme Palavra-passe</label>
+<input id="confirmarCriar" type="password" placeholder="Repete a palavra-passe">
+<button type="button" class="btn" onclick="criarConta()">Criar Conta</button>
 </div>
 
-<div id="logado" style="display:none">
-<h2 id="ola"></h2>
-<div class="caixa" id="dados"></div>
-<button class="btn" onclick="location.href='criar.html'">🎬 Criar Minha História</button>
-<button class="btn2" onclick="location.href='minhas-historias.html'">📚 Minhas Histórias</button>
-<button class="btn2" onclick="auth.signOut()">Sair da Conta</button>
+<div id="entrar" style="display:none">
+<label>Email</label>
+<input id="emailEntrar" type="email" placeholder="Ex: saudasaide@email.com">
+<label>Palavra-passe</label>
+<input id="senhaEntrar" type="password" placeholder="Escreve a tua palavra-passe">
+<button type="button" class="btn" onclick="entrarConta()">Entrar</button>
+</div>
 </div>
 
-<footer>NJITE STUDIO © 2026<br>Da ideia ao episódio</footer>
-<div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a class="ativo" href="conta.html">Conta</a></div>
+<div id="conta" style="display:none">
+<div class="card">
+<p style="font-size:50px;margin:0">👤</p>
+<h2 id="nomeConta"></h2>
+<p class="email" id="emailConta"></p>
+<p id="totalHistorias"></p>
+<p>Plano actual: <b style="color:#d4af37">Grátis</b></p>
+</div>
+<a class="btn" href="criar.html">🎬 Criar Nova História</a>
+<a class="btn" href="minhas-historias.html">📚 Minhas Histórias</a>
+<a class="btn" href="planos.html">💎 Ver Planos</a>
+<button type="button" class="btn vermelho" onclick="sairConta()">🚪 Sair da Conta</button>
+</div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<footer>NJITE STUDIO © 2026</footer>
+<div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
+
 <script>
-firebase.initializeApp({apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",authDomain:"njitestudiosmoz-90139.firebaseapp.com",projectId:"njitestudiosmoz-90139",storageBucket:"njitestudiosmoz-90139.firebasestorage.app",messagingSenderId:"705725537434",appId:"1:705725537434:web:ce54728ab9698c852dd323"});
-const auth=firebase.auth(),db=firebase.firestore();
-function ver(id){let c=document.getElementById(id);c.type=c.type=="password"?"text":"password"}
-async function criar(){
-if(!nome.value||!email.value||pass.value.length<6){alert("Preenche nome, e-mail e palavra-passe com mínimo 6.");return}
-if(pass.value!=pass2.value){alert("As palavras-passe não são iguais.");return}
-try{
-let r=await auth.createUserWithEmailAndPassword(email.value,pass.value);
-await r.user.updateProfile({displayName:nome.value});
-await db.collection("utilizadores").doc(r.user.uid).set({nome:nome.value,email:email.value,planoEscolhido:plano.value,plano:"A aguardar pagamento",creditos:0,data:new Date().toISOString()});
-alert("Conta criada! Agora paga o plano e manda o comprovativo no WhatsApp 876 447 578.");
-}catch(e){alert("Erro: "+e.message)}
+function mostrarCriar(){
+ document.getElementById('criar').style.display='block';
+ document.getElementById('entrar').style.display='none';
+ document.getElementById('btnCriar').className='opcao activa';
+ document.getElementById('btnEntrar').className='opcao';
 }
-async function entrar(){
-try{await auth.signInWithEmailAndPassword(email.value,pass.value)}
-catch(e){alert("Não consegui entrar. Confirma e-mail e palavra-passe.")}
+function mostrarEntrar(){
+ document.getElementById('criar').style.display='none';
+ document.getElementById('entrar').style.display='block';
+ document.getElementById('btnEntrar').className='opcao activa';
+ document.getElementById('btnCriar').className='opcao';
 }
-async function esqueci(){
-if(!email.value){alert("Escreve primeiro o teu e-mail.");return}
-try{await auth.sendPasswordResetEmail(email.value);alert("Enviámos a ligação de recuperação para o teu e-mail.")}
-catch(e){alert("Erro: "+e.message)}
+function contasGuardadas(){
+ try{return JSON.parse(localStorage.getItem('njiteContas'))||[];}catch(e){return[];}
 }
-auth.onAuthStateChanged(async u=>{
-if(!u){formulario.style.display="block";logado.style.display="none";return}
-formulario.style.display="none";logado.style.display="block";
-let nomeUser=u.displayName||"Cliente";
-ola.innerText="Olá, "+nomeUser;
-if(u.email=="njitestudiomoz@gmail.com"){
-dados.innerHTML="👑 <b>Administradora</b><br>Plano: Tudo desbloqueado, sem limite<br>Créditos: Sem limite<br>E-mail: "+u.email;
-return;
+function criarConta(){
+ var nome=document.getElementById('nomeCriar').value.trim();
+ var email=document.getElementById('emailCriar').value.trim().toLowerCase();
+ var senha=document.getElementById('senhaCriar').value.trim();
+ var confirmar=document.getElementById('confirmarCriar').value.trim();
+ if(!nome||!email||!senha||!confirmar){alert('Preenche todos os campos.');return;}
+ if(email.indexOf('@')<0){alert('Escreve um email válido.');return;}
+ if(senha!=confirmar){alert('As palavras-passe não são iguais. Tenta outra vez.');return;}
+ var contas=contasGuardadas();
+ if(contas.some(function(c){return c.email==email;})){
+   alert('Este email já tem conta. Toca em Entrar.');
+   mostrarEntrar(); return;
+ }
+ contas.push({nome:nome,email:email,senha:senha});
+ localStorage.setItem('njiteContas',JSON.stringify(contas));
+ localStorage.setItem('njiteConta',JSON.stringify({nome:nome,email:email}));
+ mostrarConta();
 }
-let doc=await db.collection("utilizadores").doc(u.uid).get();
-let d=doc.exists?doc.data():{};
-dados.innerHTML="Plano: <b>"+(d.plano||"A aguardar pagamento")+"</b><br>Plano escolhido: "+(d.planoEscolhido||"-")+"<br>Créditos: <b>"+(d.creditos||0)+" vídeos</b><br>E-mail: "+u.email;
-});
-</script></body></html>
+function entrarConta(){
+ var email=document.getElementById('emailEntrar').value.trim().toLowerCase();
+ var senha=document.getElementById('senhaEntrar').value.trim();
+ if(!email||!senha){alert('Preenche email e palavra-passe.');return;}
+ var conta=contasGuardadas().filter(function(c){return c.email==email;})[0];
+ if(!conta){alert('Conta não encontrada. Toca em Criar Conta.');mostrarCriar();return;}
+ if(conta.senha!=senha){alert('Palavra-passe errada. Tenta outra vez.');return;}
+ localStorage.setItem('njiteConta',JSON.stringify({nome:conta.nome,email:conta.email}));
+ mostrarConta();
+}
+function sairConta(){
+ localStorage.removeItem('njiteConta');
+ mostrarConta(); mostrarEntrar();
+}
+function mostrarConta(){
+ var conta=null;
+ try{conta=JSON.parse(localStorage.getItem('njiteConta'));}catch(e){}
+ if(conta && conta.email){
+   document.getElementById('formulario').style.display='none';
+   document.getElementById('conta').style.display='block';
+   document.getElementById('nomeConta').textContent=conta.nome||'Minha Conta';
+   document.getElementById('emailConta').textContent=conta.email;
+   var lista=[];
+   try{lista=JSON.parse(localStorage.getItem('minhasHistorias'))||[];}catch(e){}
+   document.getElementById('totalHistorias').textContent='📚 Histórias guardadas: '+lista.length;
+ }else{
+   document.getElementById('formulario').style.display='block';
+   document.getElementById('conta').style.display='none';
+ }
+}
+mostrarConta();
+</script>
+</body></html>

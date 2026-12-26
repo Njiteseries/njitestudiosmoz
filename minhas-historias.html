@@ -6,21 +6,49 @@
 <style>
 body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px}
 h1{color:#d4af37;text-align:center}
-.card{border:2px solid #d4af37;border-radius:14px;padding:16px;margin:14px 0;background:#111}
+.card{border:2px solid #d4af37;border-radius:16px;padding:18px;margin:16px 0;background:#111;line-height:1.6}
 .card h2{color:#d4af37;margin:0 0 8px}
-.btn{display:block;text-align:center;padding:16px;background:#d4af37;color:#000;border-radius:14px;font-weight:bold;text-decoration:none}
+.meta{color:#ccc}
+.btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-size:18px;font-weight:bold;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:20px}
+.apagar{width:100%;padding:13px;background:#300;color:#ff8080;border:2px solid #f00;border-radius:12px;font-size:16px;font-weight:bold;margin-top:14px}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
 .menu a.ativo{color:#d4af37}
+footer{color:#888;text-align:center;margin-top:20px}
 </style></head><body>
 <h1>📚 Minhas Histórias</h1>
-<div id="lista"></div>
+<div id="lista">A carregar as tuas histórias...</div>
 <a class="btn" href="criar.html">🎬 Criar Nova História</a>
+<footer>NJITE STUDIO © 2026</footer>
 <div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a class="ativo" href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-let lista=JSON.parse(localStorage.getItem("historias")||"[]");
-if(!lista.length)document.getElementById("lista").innerHTML="<p style='text-align:center'>Ainda não tens histórias. Cria a primeira!</p>";
-lista.reverse().forEach(h=>{
-document.getElementById("lista").innerHTML+=`<div class="card"><h2>${h.titulo}</h2><p>🍌 ${h.tipo} • ${h.data}</p><p>${h.ideia}</p><p><b>Personagens:</b> ${h.pers||"-"}</p></div>`;
+firebase.initializeApp({apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",authDomain:"njitestudiosmoz-90139.firebaseapp.com",projectId:"njitestudiosmoz-90139",storageBucket:"njitestudiosmoz-90139.firebasestorage.app",messagingSenderId:"705725537434",appId:"1:705725537434:web:ce54728ab9698c852dd323"});
+const auth=firebase.auth(),db=firebase.firestore();
+auth.onAuthStateChanged(async u=>{
+if(!u){lista.innerHTML="Primeiro entra na tua Conta.";return}
+let snap=await db.collection("historias").where("uid","==",u.uid).get();
+if(snap.empty){lista.innerHTML="Ainda não tens histórias. Cria a primeira! 🎬";return}
+let docs=snap.docs.sort((a,b)=>(b.data().data||"").localeCompare(a.data().data||""));
+lista.innerHTML="";
+docs.forEach(d=>{
+let h=d.data();
+let data=h.data?new Date(h.data).toLocaleDateString("pt-PT"):"";
+lista.innerHTML+=`<div class="card" id="c-${d.id}">
+<h2>${h.titulo}</h2>
+<p class="meta">🍌 ${h.tipo} • ${data}</p>
+<p>${h.ideia}</p>
+<p><b>Personagens:</b> ${h.pers}</p>
+<button class="apagar" onclick="apagar('${d.id}','${h.titulo.replace(/'/g,"")}')">🗑️ Apagar História</button>
+</div>`;
 });
+});
+async function apagar(id,titulo){
+if(!confirm("Apagar mesmo '"+titulo+"'? Não dá para voltar atrás."))return;
+await db.collection("historias").doc(id).delete();
+document.getElementById("c-"+id).remove();
+alert("História apagada. ✅");
+}
 </script></body></html>

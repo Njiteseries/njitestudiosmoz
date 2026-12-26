@@ -6,43 +6,57 @@
 <style>
 body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
 h1{color:#d4af37}
-.card{border:2px solid #d4af37;border-radius:14px;padding:20px;margin:16px 0;background:#111;text-align:left}
+.card{border:2px solid #d4af37;border-radius:14px;padding:20px;background:#111;text-align:left}
 label{color:#d4af37;font-weight:bold}
 input{width:100%;padding:14px;margin:8px 0 16px;border:2px solid #d4af37;border-radius:12px;background:#000;color:#fff;font-size:16px;box-sizing:border-box}
-.btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-weight:bold;text-decoration:none;margin:12px 0;box-sizing:border-box;font-size:17px}
+.btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-size:18px;font-weight:bold;margin:10px 0}
+.btn2{background:#222;color:#d4af37;border:2px solid #d4af37}
+#msg{color:#d4af37;text-align:center}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
 .menu a.ativo{color:#d4af37}
-footer{color:#888}
+footer{color:#888;margin-top:20px}
 </style></head><body>
-<h1>👤 Criar Conta</h1>
-<div class="card">
-<label>Nome</label>
-<input id="nome" placeholder="O teu nome">
+<h1>👤 Minha Conta</h1>
+<div class="card" id="form">
+<label>Nome Completo</label>
+<input id="nome" placeholder="O teu nome completo">
 <label>E-mail</label>
-<input id="email" type="email" placeholder="exemplo@email.com">
+<input id="email" type="email" placeholder="exemplo@gmail.com">
 <label>Palavra-passe</label>
-<input id="senha" type="password" placeholder="Cria uma palavra-passe">
-<button class="btn" onclick="criarConta()">✅ Criar Conta Grátis</button>
-<p id="msg" style="color:#d4af37;text-align:center"></p>
-<p><b>Plano:</b> Grátis</p>
-<p><b>Histórias criadas:</b> <span id="total">0</span></p>
+<input id="pass" type="password" placeholder="Mínimo 6 letras/números">
+<button class="btn" onclick="criar()">Criar Conta Grátis</button>
+<button class="btn btn2" onclick="entrar()">Já tenho conta: Entrar</button>
+<p id="msg"></p>
 </div>
-<a class="btn" href="planos.html">💎 Ver Planos</a>
-<a class="btn" href="personagens.html">🎭 Personagens Prontas</a>
+<div class="card" id="perfil" style="display:none">
+<h2 style="color:#d4af37">Olá, <span id="pnome"></span> 👋</h2>
+<p><b>E-mail:</b> <span id="pemail"></span></p>
+<p><b>Plano:</b> <span id="pplano">Básico</span></p>
+<a href="criar.html"><button class="btn">🎬 Criar História</button></a>
+<a href="planos.html"><button class="btn btn2">💎 Ver Planos</button></a>
+<button class="btn btn2" onclick="sair()">Sair da Conta</button>
+</div>
 <footer>NJITE STUDIO © 2026</footer>
 <div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a class="ativo" href="conta.html">Conta</a></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-nome.value=localStorage.getItem("nome")||"";
-email.value=localStorage.getItem("email")||"";
-total.textContent=JSON.parse(localStorage.getItem("historias")||"[]").length;
-if(nome.value)msg.textContent="👋 Olá, "+nome.value+"! Conta activa.";
-function criarConta(){
-if(!nome.value||!email.value.includes("@")||senha.value.length<4){
-msg.textContent="Preenche nome, e-mail válido e palavra-passe com 4+ letras.";return}
-localStorage.setItem("nome",nome.value);
-localStorage.setItem("email",email.value);
-localStorage.setItem("senha",senha.value);
-msg.textContent="✅ Conta criada! Bem-vindo(a), "+nome.value;
-}
+firebase.initializeApp({apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",authDomain:"njitestudiosmoz-90139.firebaseapp.com",projectId:"njitestudiosmoz-90139",storageBucket:"njitestudiosmoz-90139.firebasestorage.app",messagingSenderId:"705725537434",appId:"1:705725537434:web:ce54728ab9698c852dd323"});
+const auth=firebase.auth(),db=firebase.firestore();
+function erro(e){msg.textContent=e.message}
+async function criar(){
+if(!nome.value){msg.textContent="Escreve o nome completo.";return}
+try{let r=await auth.createUserWithEmailAndPassword(email.value,pass.value);
+await db.collection("utilizadores").doc(r.user.uid).set({nome:nome.value,email:email.value,plano:"Básico",data:new Date().toISOString()});
+}catch(e){erro(e)}}
+async function entrar(){try{await auth.signInWithEmailAndPassword(email.value,pass.value)}catch(e){erro(e)}}
+function sair(){auth.signOut()}
+auth.onAuthStateChanged(async u=>{
+if(!u){form.style.display="block";perfil.style.display="none";return}
+form.style.display="none";perfil.style.display="block";pemail.textContent=u.email;
+let d=await db.collection("utilizadores").doc(u.uid).get();
+if(d.exists){pnome.textContent=d.data().nome;pplano.textContent=d.data().plano||"Básico"}
+});
 </script></body></html>

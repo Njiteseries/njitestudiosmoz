@@ -72,8 +72,7 @@ function filtrar(cat){
   });
 }
 function usar(nome){
-  localStorage.setItem('personagem',nome);
-  location.href='criar.html';
+  location.href='criar.html?personagem='+encodeURIComponent(nome);
 }
 </script>
 </body></html>

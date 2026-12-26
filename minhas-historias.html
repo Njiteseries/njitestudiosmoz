@@ -7,7 +7,8 @@
 body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px}
 h1{color:#d4af37;text-align:center}
 .card{border:2px solid #d4af37;border-radius:16px;padding:18px;margin:16px 0;background:#111;line-height:1.6}
-.card h2{color:#d4af37;margin:0 0 8px}
+.card h2{color:#d4af37;margin:10px 0 8px}
+.capa{width:100%;border-radius:14px;display:block}
 .meta{color:#ccc}
 .btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-size:18px;font-weight:bold;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:20px}
 .continuar{width:100%;padding:15px;background:#d4af37;color:#000;border:0;border-radius:12px;font-size:17px;font-weight:bold;margin-top:14px}
@@ -32,6 +33,7 @@ firebase.initializeApp({apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",authDom
 const auth=firebase.auth(),db=firebase.firestore();
 let historias={};
 auth.onAuthStateChanged(async u=>{
+try{
 if(!u){lista.innerHTML="Primeiro entra na tua Conta.";return}
 let snap=await db.collection("historias").where("uid","==",u.uid).get();
 if(snap.empty){lista.innerHTML="Ainda não tens histórias. Cria a primeira! 🎬";return}
@@ -41,7 +43,9 @@ docs.forEach(d=>{
 let h=d.data();historias[d.id]=h;
 let data=h.data?new Date(h.data).toLocaleDateString("pt-PT"):"";
 let ep=h.epAtual||1;
+let capa=h.titulo.includes("Maior Medo")?`<img class="capa" src="IMG-20261226-WA9674.jpg">`:"";
 lista.innerHTML+=`<div class="card" id="c-${d.id}">
+${capa}
 <h2>${h.titulo}</h2>
 <p class="meta">🍌 ${h.tipo} • ${data} • Episódio ${ep}</p>
 <p>${h.ideia}</p>
@@ -51,13 +55,32 @@ lista.innerHTML+=`<div class="card" id="c-${d.id}">
 <button class="apagar" onclick="apagar('${d.id}')">🗑️ Apagar História</button>
 </div>`;
 });
+}catch(e){lista.innerHTML="Erro a carregar: "+e.message}
 });
 async function continuar(id){
-let h=historias[id];
-let ep=(h.epAtual||1)+1;
+let h=historias[id],ep=(h.epAtual||1)+1;
 let p=h.pers.split(",").map(x=>x.trim()).filter(Boolean);
 let a=p[0]||"Personagem Principal",b=p[1]||"Personagem 2",c=p[2]||"O Vilão",d=p[3]||"A Mãe";
 let caixa=document.getElementById("ep-"+id);
 caixa.innerHTML=`<h3>🎬 ${h.titulo} - Episódio ${ep}</h3>
-<p><b>CENA 1 - Depois do segredo</b><br>${a} fica a olhar para ${b}, sem acreditar no que descobriu.</p>
-<p><b>${a}:</b> "Então tu
+<p><b>CENA 1 - Depois do segredo</b><br>${a} fica a olhar para ${b}, sem acreditar.</p>
+<p><b>${a}:</b> "Então tu sempre soubeste a verdade?!"</p>
+<p><b>${b}:</b> "Eu tinha medo de te perder... perdoa-me."</p>
+<p><b>CENA 2 - A armadilha</b><br>${c} ouve tudo escondida e sorri.</p>
+<p><b>${c}:</b> "Agora vou usar este segredo contra vocês."</p>
+<p><b>CENA 3 - A mãe decide</b><br>${d} entra e bate a porta.</p>
+<p><b>${d}:</b> "Nesta casa quem manda sou eu!"</p>
+<p><b>CENA 4 - Final</b><br>${b} recebe mensagem: <i>"Eu sei quem matou o teu pai."</i></p>
+<p style="color:#d4af37"><b>🔥 CONTINUA NO EPISÓDIO ${ep+1}...</b></p>`;
+caixa.style.display="block";h.epAtual=ep;
+await db.collection("historias").doc(id).update({epAtual:ep});
+document.getElementById("b-"+id).innerText="🔥 Continuar Episódio "+(ep+1);
+caixa.scrollIntoView({behavior:"smooth"});
+}
+async function apagar(id){
+if(!confirm("Apagar mesmo esta história?"))return;
+await db.collection("historias").doc(id).delete();
+document.getElementById("c-"+id).remove();
+alert("História apagada. ✅");
+}
+</script></body></html>

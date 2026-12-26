@@ -6,25 +6,45 @@
 <style>
 body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
 h1{color:#d4af37}
-.card{border:2px solid #d4af37;border-radius:14px;padding:20px;margin:16px 0;background:#111}
-.btn{display:block;padding:16px;background:#25d366;color:#fff;border-radius:14px;font-weight:bold;text-decoration:none}
+.card{border:2px solid #d4af37;border-radius:14px;padding:24px;background:#111;margin-top:20px}
+.plano{color:#d4af37;font-size:28px;font-weight:bold}
+.preco{color:#d4af37;font-size:40px;font-weight:bold;margin:10px 0}
+.numero{font-size:22px;font-weight:bold;background:#222;border-radius:12px;padding:14px}
+.btn{display:block;padding:16px;background:#25D366;color:#fff;border-radius:14px;font-weight:bold;text-decoration:none;margin-top:20px;font-size:16px}
+.btn2{display:block;padding:16px;background:#d4af37;color:#000;border-radius:14px;font-weight:bold;text-decoration:none;margin-top:14px}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
 footer{color:#888;margin-top:20px}
 </style></head><body>
+
 <h1>NJITE STUDIO</h1>
 <h2>💳 Pagamento</h2>
+
 <div class="card">
 <p>Plano escolhido:</p>
-<h2 id="plano" style="color:#d4af37">-</h2>
+<p class="plano" id="plano">Plano</p>
+<p class="preco" id="preco">0.00 USD</p>
+
 <p>Paga por <b>M-Pesa, e-Mola ou USDT</b>.</p>
-<p>Depois de pagar, manda o <b>comprovativo no WhatsApp</b> junto com o <b>e-mail da tua conta</b> para activarmos o plano.</p>
+<p>WhatsApp para comprovativo:</p>
+<p class="numero">+258 87 644 7578</p>
+
+<p>Depois de pagar, manda o comprovativo no WhatsApp junto com o e-mail da tua conta para activarmos o plano.</p>
+
+<a class="btn" id="whatsapp" href="#" target="_blank">💬 Enviar comprovativo no WhatsApp</a>
+<a class="btn2" href="planos.html">⬅ Voltar aos Planos</a>
 </div>
-<a class="btn" id="whats" href="#">💬 Enviar comprovativo no WhatsApp</a>
+
 <footer>NJITE STUDIO © 2026</footer>
 <div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
+
 <script>
-let p=new URLSearchParams(location.search).get("plano")||"Plano NJITE STUDIO";
-document.getElementById("plano").textContent=p.replaceAll("-"," - ");
-document.getElementById("whats").href="https://wa.me/258876447578?text="+encodeURIComponent("Ola! Paguei o plano "+p+" do NJITE STUDIO. Segue o comprovativo e o meu e-mail:");
-</script></body></html>
+var params=new URLSearchParams(window.location.search);
+var plano=params.get('plano')||'Plano';
+var preco=params.get('preco')||'0.00';
+document.getElementById('plano').textContent=plano;
+document.getElementById('preco').textContent=preco+' USD';
+var mensagem='Olá NJITE STUDIO! Paguei o plano '+plano+' ('+preco+' USD). Segue o meu comprovativo. O e-mail da minha conta é: ';
+document.getElementById('whatsapp').href='https://wa.me/258876447578?text='+encodeURIComponent(mensagem);
+</script>
+</body></html>

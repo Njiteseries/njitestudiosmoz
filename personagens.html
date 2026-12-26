@@ -5,48 +5,37 @@
 <title>Personagens - NJITE STUDIO</title>
 <style>
 body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
-h1,h2{color:#d4af37}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{border:2px solid #d4af37;border-radius:14px;padding:16px;background:#111}
-.emoji{font-size:44px}
-.bloq{opacity:.55}
+h1{color:#d4af37}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.card{border:2px solid #d4af37;border-radius:14px;padding:20px;background:#111;cursor:pointer}
+.emoji{font-size:52px}
+.plano{color:#d4af37;font-size:13px;font-weight:bold}
+.filtros button{padding:10px 14px;margin:4px;border-radius:20px;border:2px solid #d4af37;background:#111;color:#fff;font-weight:bold}
 .btn{display:block;padding:16px;background:#d4af37;color:#000;border-radius:14px;font-weight:bold;text-decoration:none;margin-top:18px}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
 footer{color:#888;margin-top:20px}
 </style></head><body>
+
 <h1>🎭 Personagens Prontas</h1>
-<p>Básico: 20 • Criador: 60 • Pro: mais de 200</p>
-<h2>🍌 Frutas</h2>
-<div class="grid">
-<div class="card"><div class="emoji">🍌</div><p>Banana Bento<br>Rico e apaixonado</p></div>
-<div class="card"><div class="emoji">🍊</div><p>Laranja Lúcia<br>Pobre e sonhadora</p></div>
-<div class="card"><div class="emoji">🍎</div><p>Maçã Má<br>A vilã</p></div>
-<div class="card"><div class="emoji">🍓</div><p>Morango Mia<br>A melhor amiga</p></div>
-<div class="card"><div class="emoji">🥭</div><p>Manga Mário<br>O engraçado</p></div>
-<div class="card"><div class="emoji">🍍</div><p>Ananás Ana<br>A rainha</p></div>
+<p><b>Básico:</b> 20 • <b>Criador:</b> 60 • <b>Pro:</b> mais de 200</p>
+<p>Toca num personagem para usar no teu episódio.</p>
+
+<div class="filtros">
+<button onclick="filtrar('todos')">Todos</button>
+<button onclick="filtrar('pessoas')">Pessoas</button>
+<button onclick="filtrar('frutas')">Frutas</button>
+<button onclick="filtrar('animais')">Animais</button>
+<button onclick="filtrar('objectos')">Objectos</button>
 </div>
-<h2>👩🏾 Pessoas</h2>
-<div class="grid">
-<div class="card"><div class="emoji">👩🏾</div><p>Ancha<br>Mãe lutadora</p></div>
-<div class="card"><div class="emoji">👨🏾</div><p>Alfane<br>O galã</p></div>
-<div class="card"><div class="emoji">👵🏾</div><p>Avó Esperança<br>A sábia</p></div>
-<div class="card"><div class="emoji">🧑🏾</div><p>Jovem Jorge<br>O sonhador</p></div>
-</div>
-<h2>🐶 Animais</h2>
-<div class="grid">
-<div class="card"><div class="emoji">🐶</div><p>Cão Rex<br>O fiel</p></div>
-<div class="card"><div class="emoji">🐱</div><p>Gata Luna<br>A misteriosa</p></div>
-<div class="card"><div class="emoji">🦁</div><p>Leão Rei<br>O chefe</p></div>
-<div class="card"><div class="emoji">🐰</div><p>Coelha Bia<br>A fofa</p></div>
-</div>
-<h2>🔒 Mais Personagens</h2>
-<div class="grid">
-<div class="card bloq"><div class="emoji">🔒</div><p>+40 no plano Criador<br>12,70 USD/mês</p></div>
-<div class="card bloq"><div class="emoji">🔒</div><p>Todas, +200 no Pro<br>31,80 USD/mês</p></div>
-</div>
-<a class="btn" href="criar.html">🎬 Criar História com Elas</a>
-<a class="btn" href="planos.html">💎 Desbloquear Mais</a>
+
+<div class="grid" id="grid"></div>
+
+<a class="btn" href="planos.html">💎 Ver Planos</a>
 <footer>NJITE STUDIO © 2026</footer>
 <div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
-</body></html>
+
+<script>
+const personagens=[
+["👩🏾","Mãe Njite","pessoas","Básico"],["👨🏾","Pai Mário","pessoas","Básico"],
+["👧🏾","Lúcia","pessoas","Básico"],["

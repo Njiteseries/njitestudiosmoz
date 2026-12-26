@@ -52,7 +52,7 @@ function criarRoteiro(){
  var r=document.getElementById('roteiro');
  r.textContent=texto; r.style.display='block';
  document.getElementById('gerar').style.display='block';
- document.getElementById('outroEpisodio').href='criar.html?nome='+encodeURIComponent(nome);
+ document.getElementById('outroEpisodio').href='criar.html?nome='+encodeURIComponent(nome)+'&tipo='+encodeURIComponent(tipo);
  try{
    var lista2=JSON.parse(localStorage.getItem('minhasHistorias'))||[];
    lista2.unshift({nome:nome,episodio:episodio,tipo:tipo,personagens:pers,roteiro:texto,data:new Date().toLocaleDateString('pt-PT')});
@@ -62,9 +62,11 @@ function criarRoteiro(){
 }
 var params=new URLSearchParams(window.location.search);
 var nomeParam=params.get('nome');
+var tipoParam=params.get('tipo');
 if(nomeParam){
  document.getElementById('nome').value=nomeParam;
  document.getElementById('ideia').placeholder='O que acontece neste novo episódio?';
 }
+if(tipoParam)document.getElementById('tipo').value=tipoParam;
 </script>
 </body></html>

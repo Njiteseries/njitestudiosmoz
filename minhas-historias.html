@@ -43,7 +43,7 @@ docs.forEach(d=>{
 let h=d.data();historias[d.id]=h;
 let data=h.data?new Date(h.data).toLocaleDateString("pt-PT"):"";
 let ep=h.epAtual||1;
-let capa=h.titulo.includes("Maior Medo")?`<img class="capa" src="IMG-20261226-WA9674.jpg">`:"";
+let capa=(h.titulo.includes("Maior Medo")||h.titulo.includes("Banana"))?`<img class="capa" src="IMG-20261226-WA9674.jpg">`:"";
 lista.innerHTML+=`<div class="card" id="c-${d.id}">
 ${capa}
 <h2>${h.titulo}</h2>

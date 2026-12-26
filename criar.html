@@ -9,6 +9,7 @@ h1{color:#d4af37;text-align:center}
 label{color:#d4af37;font-weight:bold;display:block;margin:18px 0 8px}
 input,select,textarea{width:100%;box-sizing:border-box;padding:16px;border:2px solid #d4af37;border-radius:14px;background:#111;color:#fff;font-size:16px}
 .btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-weight:bold;font-size:16px;margin-top:20px;text-align:center;text-decoration:none;box-sizing:border-box}
+.azul{background:#1e88e5;color:#fff}
 #roteiro{border:2px solid #d4af37;border-radius:14px;padding:16px;background:#111;margin-top:20px;display:none;white-space:pre-line}
 #gerar{display:none;text-align:center}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
@@ -19,17 +20,18 @@ footer{color:#888;text-align:center;margin-top:20px}
 <label>Tipo de história</label>
 <select id="tipo"><option>Pessoas</option><option>Frutas</option><option>Animais</option><option>Objectos</option><option>Desenho Animado</option></select>
 <label>Nome da tua novelinha</label>
-<input id="nome" placeholder="Ex: Amor">
+<input id="nome" placeholder="Ex: Amor Impossível">
 <label>Conta a tua ideia</label>
 <textarea id="ideia" rows="4" placeholder="Conta a tua ideia aqui..."></textarea>
-<label>Personagens (separa por vírgula)</label>
-<textarea id="personagens" rows="3" placeholder="Ex: Saúda, Jorge, Abdul"></textarea>
+<label>Personagens deste episódio (separa por vírgula)</label>
+<textarea id="personagens" rows="3" placeholder="Escreve os personagens deste episódio"></textarea>
 <button type="button" class="btn" onclick="criarRoteiro()">✨ Criar Roteiro Grátis</button>
 <div id="roteiro"></div>
 <div id="gerar">
 <p>✅ Roteiro criado e guardado em <b>Minhas Histórias</b>.</p>
 <p>🎥 O teu episódio tem <b>4 cenas de 15 segundos</b>.<br>Para gerar o vídeo, escolhe um plano:</p>
 <a class="btn" href="planos.html">🎬 Gerar Vídeo do Episódio</a>
+<a class="btn azul" id="outroEpisodio" href="minhas-historias.html">➕ Criar Outro Episódio</a>
 <a class="btn" href="minhas-historias.html">📚 Ver Minhas Histórias</a>
 <p style="color:#d4af37">Básico Diário 3.80 USD • Criador Semanal 12.70 USD • Pro Mensal 31.80 USD</p>
 </div>
@@ -41,19 +43,28 @@ function criarRoteiro(){
  var ideia=document.getElementById('ideia').value||'Uma história cheia de emoção.';
  var pers=document.getElementById('personagens').value||'Personagem principal';
  var tipo=document.getElementById('tipo').value;
- var texto='🎬 '+nome+'\n👥 '+pers+'\n\nCena 1 (0-15s): '+ideia+'\n\nCena 2 (15-30s): Surge um problema inesperado e tudo muda.\n\nCena 3 (30-45s): A verdade vem à tona, com muita emoção.\n\nCena 4 (45-60s): Final surpreendente. Continua no próximo episódio...';
- var r=document.getElementById('roteiro');
- r.textContent=texto;
- r.style.display='block';
- document.getElementById('gerar').style.display='block';
+ var episodio=1;
  try{
    var lista=JSON.parse(localStorage.getItem('minhasHistorias'))||[];
-   lista.unshift({nome:nome,tipo:tipo,personagens:pers,roteiro:texto,data:new Date().toLocaleDateString('pt-PT')});
-   localStorage.setItem('minhasHistorias',JSON.stringify(lista));
+   episodio=lista.filter(function(h){return h.nome==nome;}).length+1;
+ }catch(e){}
+ var texto='🎬 '+nome+'\n📺 Episódio '+episodio+'\n👥 '+pers+'\n\nCena 1 (0-15s): '+ideia+'\n\nCena 2 (15-30s): Surge um problema inesperado e tudo muda.\n\nCena 3 (30-45s): A verdade vem à tona, com muita emoção.\n\nCena 4 (45-60s): Final surpreendente. Continua no próximo episódio...';
+ var r=document.getElementById('roteiro');
+ r.textContent=texto; r.style.display='block';
+ document.getElementById('gerar').style.display='block';
+ document.getElementById('outroEpisodio').href='criar.html?nome='+encodeURIComponent(nome);
+ try{
+   var lista2=JSON.parse(localStorage.getItem('minhasHistorias'))||[];
+   lista2.unshift({nome:nome,episodio:episodio,tipo:tipo,personagens:pers,roteiro:texto,data:new Date().toLocaleDateString('pt-PT')});
+   localStorage.setItem('minhasHistorias',JSON.stringify(lista2));
  }catch(e){}
  r.scrollIntoView();
 }
-var p=new URLSearchParams(window.location.search).get('personagem');
-if(p){document.getElementById('personagens').value=p;}
+var params=new URLSearchParams(window.location.search);
+var nomeParam=params.get('nome');
+if(nomeParam){
+ document.getElementById('nome').value=nomeParam;
+ document.getElementById('ideia').placeholder='O que acontece neste novo episódio?';
+}
 </script>
 </body></html>

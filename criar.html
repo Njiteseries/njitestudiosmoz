@@ -2,60 +2,65 @@
 <html lang="pt"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Criar Minha História - NJITE STUDIO</title>
+<title>Criar - NJITE STUDIO</title>
 <style>
 body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px}
 h1{color:#d4af37;text-align:center}
-label{color:#d4af37;font-weight:bold}
-select,textarea,input{width:100%;padding:14px;margin:8px 0 18px;border:2px solid #d4af37;border-radius:12px;background:#111;color:#fff;font-size:16px;box-sizing:border-box}
-.btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-size:18px;font-weight:bold}
-#roteiro{border:2px solid #d4af37;border-radius:14px;padding:18px;margin-top:20px;background:#111;line-height:1.7;display:none}
-#roteiro h2{color:#d4af37}
+label{color:#d4af37;font-weight:bold;display:block;margin:18px 0 8px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:16px;border:2px solid #d4af37;border-radius:14px;background:#111;color:#fff;font-size:16px}
+.btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-weight:bold;font-size:16px;margin-top:20px}
+#roteiro{border:2px solid #d4af37;border-radius:14px;padding:16px;background:#111;margin-top:20px;display:none;white-space:pre-line}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
-.menu a.ativo{color:#d4af37}
 footer{color:#888;text-align:center;margin-top:20px}
 </style></head><body>
+
 <h1>🎬 Criar Minha História</h1>
+
 <label>Tipo de história</label>
-<select id="tipo"><option>Pessoas</option><option>Frutas</option><option>Animais</option><option>Objectos</option><option>Desenho Animado</option></select>
+<select id="tipo">
+<option>Pessoas</option><option>Frutas</option><option>Animais</option>
+<option>Objectos</option><option>Desenho Animado</option>
+</select>
+
 <label>Nome da tua novelinha</label>
-<input id="titulo" placeholder="Ex: O Segredo da Banana">
+<input id="nome" placeholder="Ex: O Segredo da Banana">
+
 <label>Conta a tua ideia</label>
-<textarea id="ideia" rows="5" placeholder="Ex: Uma banana rica apaixona-se por uma laranja pobre..."></textarea>
+<textarea id="ideia" rows="4" placeholder="Ex: Uma banana rica apaixona-se por uma laranja pobre..."></textarea>
+
 <label>Personagens (separa por vírgula)</label>
-<textarea id="pers" rows="3" placeholder="Ex: Banana Bento, Laranja Lúcia, Maçã Má"></textarea>
+<textarea id="personagens" rows="3" placeholder="Ex: Banana Bento, Laranja Lúcia, Maçã Má"></textarea>
+
 <button class="btn" onclick="criar()">✨ Criar Roteiro Grátis</button>
 <div id="roteiro"></div>
+
 <footer>NJITE STUDIO © 2026</footer>
-<div class="menu"><a href="index.html">Início</a><a class="ativo" href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
+
 <script>
-firebase.initializeApp({apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",authDomain:"njitestudiosmoz-90139.firebaseapp.com",projectId:"njitestudiosmoz-90139",storageBucket:"njitestudiosmoz-90139.firebasestorage.app",messagingSenderId:"705725537434",appId:"1:705725537434:web:ce54728ab9698c852dd323"});
-const auth=firebase.auth(),db=firebase.firestore();
-async function criar(){
-let u=auth.currentUser;
-if(!u){alert("Primeiro entra na tua Conta, Chefe.");location.href="conta.html";return}
-if(!titulo.value||!ideia.value){alert("Preenche o nome e a ideia.");return}
-let p=pers.value.split(",").map(x=>x.trim()).filter(Boolean);
-if(!p.length)p=["Personagem Principal","Personagem 2"];
-let a=p[0],b=p[1]||p[0],c=p[2]||"O Vilão";
-roteiro.innerHTML=`<h2>🎬 ${titulo.value}</h2>
-<p><b>Tipo:</b> ${tipo.value} • <b>Episódio 1</b></p>
-<p><b>CENA 1 - O começo</b><br>${ideia.value}</p>
-<p><b>${a}:</b> "Hoje a minha vida vai mudar para sempre..."</p>
-<p><b>CENA 2 - O encontro</b><br>${a} encontra ${b} pela primeira vez. Os olhares cruzam-se.</p>
-<p><b>${b}:</b> "Quem és tu? Nunca te vi por aqui..."</p>
-<p><b>CENA 3 - O problema</b><br>${c} aparece e estraga tudo.</p>
-<p><b>${c}:</b> "Vocês nunca vão ficar juntos! Nunca!"</p>
-<p><b>CENA 4 - Final do episódio</b><br>${a} descobre um segredo chocante...</p>
-<p><b>${a}:</b> "Não pode ser... então era verdade?!"</p>
-<p style="color:#d4af37"><b>🔥 CONTINUA NO EPISÓDIO 2...</b></p>
-<p>✅ História guardada na tua conta.</p>`;
-roteiro.style.display="block";
-await db.collection("historias").add({uid:u.uid,email:u.email,tipo:tipo.value,titulo:titulo.value,ideia:ideia.value,pers:pers.value,data:new Date().toISOString()});
-roteiro.scrollIntoView({behavior:"smooth"});
+var p=localStorage.getItem('personagem');
+if(p){
+  document.getElementById('personagens').value=p;
+  var frutas=['Banana Bento','Laranja Lúcia','Maçã Má','Morango Mia'];
+  var animais=['Cão Boby','Gata Mia','Galinha Gigi','Leão Rei'];
+  var objectos=['Urso Tedy','Carro Vrum','Telefone Telo','Guitarra Gita'];
+  if(frutas.includes(p))document.getElementById('tipo').value='Frutas';
+  if(animais.includes(p))document.getElementById('tipo').value='Animais';
+  if(objectos.includes(p))document.getElementById('tipo').value='Objectos';
 }
-</script></body></html>
+function criar(){
+  var nome=document.getElementById('nome').value||'Minha Novelinha';
+  var ideia=document.getElementById('ideia').value||'Uma história cheia de emoção.';
+  var pers=document.getElementById('personagens').value||'Personagem principal';
+  var texto='🎬 '+nome+'\n👥 '+pers+'\n\n'+
+  'Cena 1 (0-15s): '+ideia+'\n\n'+
+  'Cena 2 (15-30s): Surge um problema inesperado e tudo muda.\n\n'+
+  'Cena 3 (30-45s): A verdade vem à tona, com muita emoção.\n\n'+
+  'Cena 4 (45-60s): Final surpreendente. Continua no próximo episódio...';
+  var r=document.getElementById('roteiro');
+  r.style.display='block'; r.innerText=texto;
+  localStorage.setItem('ultimoRoteiro',texto);
+}
+</script>
+</body></html>

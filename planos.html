@@ -5,21 +5,71 @@
 <title>Planos - NJITE STUDIO</title>
 <style>
 body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
-h1{color:#d4af37}
-.card{border:2px solid #d4af37;border-radius:14px;padding:20px;margin:16px 0;background:#111}
-.preco{font-size:32px;color:#d4af37;font-weight:bold}
-.badge{background:#d4af37;color:#000;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-.btn{display:block;padding:16px;background:#d4af37;color:#000;border-radius:14px;font-weight:bold;text-decoration:none}
+h1,h2{color:#d4af37}
+.card{border:2px solid #d4af37;border-radius:14px;padding:20px;background:#111;margin:16px 0}
+.preco{font-size:34px;color:#d4af37;font-weight:bold}
+.btn{display:block;padding:16px;background:#d4af37;color:#000;border-radius:14px;font-weight:bold;text-decoration:none;margin-top:14px;border:0;width:100%;font-size:16px}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
 footer{color:#888;margin-top:20px}
 </style></head><body>
-<h1>NJITE STUDIO</h1>
-<h2>💎 Planos</h2>
-<div class="card"><h2>Básico</h2><p class="preco">3,80 USD</p><p>por mês<br>20 personagens prontas</p><a class="btn" href="pagamento.html?plano=Basico-3.80USD">Comprar</a></div>
-<div class="card"><span class="badge">MAIS ESCOLHIDO</span><h2>Criador</h2><p class="preco">12,70 USD</p><p>por mês<br>60 personagens prontas</p><a class="btn" href="pagamento.html?plano=Criador-12.70USD">Comprar</a></div>
-<div class="card"><h2>Pro</h2><p class="preco">31,80 USD</p><p>por mês<br>Todas as personagens, mais de 200</p><a class="btn" href="pagamento.html?plano=Pro-31.80USD">Comprar</a></div>
-<p>Pagamento: M-Pesa, e-Mola ou USDT<br>Depois de pagar, manda o comprovativo no WhatsApp com o e-mail da tua conta.</p>
+
+<h1>💎 Planos NJITE STUDIO</h1>
+<p>Vídeos até 15 segundos, qualidade alta.<br>Em qualquer plano: pelo menos 1 episódio por dia.</p>
+
+<div class="card">
+<h2>Básico - Diário</h2>
+<p class="preco">3.80 USD</p>
+<p>5 vídeos de 15 segundos<br>1 episódio de 1 minuto hoje<br>20 personagens prontas</p>
+<button class="btn" onclick="comprar('Básico Diário','3.80')">Comprar</button>
+</div>
+
+<div class="card">
+<h2>Criador - Semanal</h2>
+<p class="preco">12.70 USD</p>
+<p>35 vídeos de 15 segundos<br>1 episódio por dia, durante 7 dias<br>60 personagens prontas</p>
+<button class="btn" onclick="comprar('Criador Semanal','12.70')">Comprar</button>
+</div>
+
+<div class="card">
+<h2>Pro - Mensal</h2>
+<p class="preco">31.80 USD</p>
+<p>150 vídeos de 15 segundos<br>1 episódio por dia, durante 30 dias<br>Mais de 200 personagens prontas</p>
+<button class="btn" onclick="comprar('Pro Mensal','31.80')">Comprar</button>
+</div>
+
+<h2>➕ Episódios Extra</h2>
+<p>Queres fazer 3 episódios por dia? Adiciona:</p>
+
+<div class="card">
+<h2>1 Episódio Extra</h2>
+<p class="preco">0.99 USD</p>
+<p>4 vídeos de 15 segundos</p>
+<button class="btn" onclick="comprar('1 Episódio Extra','0.99')">Comprar</button>
+</div>
+
+<div class="card">
+<h2>3 Episódios Extra</h2>
+<p class="preco">1.99 USD</p>
+<p>12 vídeos de 15 segundos</p>
+<button class="btn" onclick="comprar('3 Episódios Extra','1.99')">Comprar</button>
+</div>
+
+<div class="card">
+<h2>10 Episódios Extra</h2>
+<p class="preco">5.99 USD</p>
+<p>40 vídeos de 15 segundos</p>
+<button class="btn" onclick="comprar('10 Episódios Extra','5.99')">Comprar</button>
+</div>
+
 <footer>NJITE STUDIO © 2026</footer>
 <div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
+
+<script>
+function comprar(plano,preco){
+  localStorage.setItem('plano',plano);
+  localStorage.setItem('preco',preco);
+  location.href='pagamento.html?plano='+encodeURIComponent(plano)+'&preco='+preco;
+}
+</script>
 </body></html>

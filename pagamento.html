@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagamento - NJITE STUDIO</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
+h1{color:#d4af37}
+.card{border:2px solid #d4af37;border-radius:14px;padding:20px;margin:16px 0;background:#111}
+.btn{display:block;padding:16px;background:#25d366;color:#fff;border-radius:14px;font-weight:bold;text-decoration:none}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
+.menu a{color:#fff;text-decoration:none}
+footer{color:#888;margin-top:20px}
+</style></head><body>
+<h1>NJITE STUDIO</h1>
+<h2>💳 Pagamento</h2>
+<div class="card">
+<p>Plano escolhido:</p>
+<h2 id="plano" style="color:#d4af37">-</h2>
+<p>Paga por <b>M-Pesa, e-Mola ou USDT</b>.</p>
+<p>Depois de pagar, manda o <b>comprovativo no WhatsApp</b> junto com o <b>e-mail da tua conta</b> para activarmos o plano.</p>
+</div>
+<a class="btn" id="whats" href="#">💬 Enviar comprovativo no WhatsApp</a>
+<footer>NJITE STUDIO © 2026</footer>
+<div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
+<script>
+let p=new URLSearchParams(location.search).get("plano")||"Plano NJITE STUDIO";
+document.getElementById("plano").textContent=p.replaceAll("-"," - ");
+document.getElementById("whats").href="https://wa.me/258876447578?text="+encodeURIComponent("Ola! Paguei o plano "+p+" do NJITE STUDIO. Segue o comprovativo e o meu e-mail:");
+</script></body></html>

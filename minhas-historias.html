@@ -4,83 +4,53 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Minhas Histórias - NJITE STUDIO</title>
 <style>
-body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px}
-h1{color:#d4af37;text-align:center}
-.card{border:2px solid #d4af37;border-radius:16px;padding:18px;margin:16px 0;background:#111;line-height:1.6}
-.card h2{color:#d4af37;margin:10px 0 8px}
-.capa{width:100%;border-radius:14px;display:block}
-.meta{color:#ccc}
-.btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-size:18px;font-weight:bold;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:20px}
-.continuar{width:100%;padding:15px;background:#d4af37;color:#000;border:0;border-radius:12px;font-size:17px;font-weight:bold;margin-top:14px}
-.apagar{width:100%;padding:13px;background:#300;color:#ff8080;border:2px solid #f00;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px}
-.ep{border-top:2px solid #d4af37;margin-top:16px;padding-top:10px;display:none}
-.ep h3{color:#d4af37}
+body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
+h1{color:#d4af37}
+.card{border:2px solid #d4af37;border-radius:14px;padding:20px;background:#111;margin:16px 0;text-align:left;white-space:pre-line}
+.card h2{color:#d4af37;margin:0 0 8px}
+.btn{display:block;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-weight:bold;text-decoration:none;margin-top:14px;width:100%;font-size:16px;box-sizing:border-box;text-align:center}
+.apagar{background:#8b0000;color:#fff}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
-.menu a.ativo{color:#d4af37}
-footer{color:#888;text-align:center;margin-top:20px}
+footer{color:#888;margin-top:20px}
 </style></head><body>
 <h1>📚 Minhas Histórias</h1>
-<div id="lista">A carregar as tuas histórias...</div>
-<a class="btn" href="criar.html">🎬 Criar Nova História</a>
+<div id="lista"></div>
+<a class="btn" href="criar.html">✨ Criar Nova História</a>
 <footer>NJITE STUDIO © 2026</footer>
-<div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a class="ativo" href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
 <script>
-firebase.initializeApp({apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",authDomain:"njitestudiosmoz-90139.firebaseapp.com",projectId:"njitestudiosmoz-90139",storageBucket:"njitestudiosmoz-90139.firebasestorage.app",messagingSenderId:"705725537434",appId:"1:705725537434:web:ce54728ab9698c852dd323"});
-const auth=firebase.auth(),db=firebase.firestore();
-let historias={};
-auth.onAuthStateChanged(async u=>{
-try{
-if(!u){lista.innerHTML="Primeiro entra na tua Conta.";return}
-let snap=await db.collection("historias").where("uid","==",u.uid).get();
-if(snap.empty){lista.innerHTML="Ainda não tens histórias. Cria a primeira! 🎬";return}
-let docs=snap.docs.sort((a,b)=>(b.data().data||"").localeCompare(a.data().data||""));
-lista.innerHTML="";
-docs.forEach(d=>{
-let h=d.data();historias[d.id]=h;
-let data=h.data?new Date(h.data).toLocaleDateString("pt-PT"):"";
-let ep=h.epAtual||1;
-let capa=(h.titulo.includes("Maior Medo")||h.titulo.includes("Banana"))?`<img class="capa" src="IMG-20261226-WA9674.jpg">`:"";
-lista.innerHTML+=`<div class="card" id="c-${d.id}">
-${capa}
-<h2>${h.titulo}</h2>
-<p class="meta">🍌 ${h.tipo} • ${data} • Episódio ${ep}</p>
-<p>${h.ideia}</p>
-<p><b>Personagens:</b> ${h.pers}</p>
-<button class="continuar" id="b-${d.id}" onclick="continuar('${d.id}')">🔥 Continuar Episódio ${ep+1}</button>
-<div class="ep" id="ep-${d.id}"></div>
-<button class="apagar" onclick="apagar('${d.id}')">🗑️ Apagar História</button>
-</div>`;
-});
-}catch(e){lista.innerHTML="Erro a carregar: "+e.message}
-});
-async function continuar(id){
-let h=historias[id],ep=(h.epAtual||1)+1;
-let p=h.pers.split(",").map(x=>x.trim()).filter(Boolean);
-let a=p[0]||"Personagem Principal",b=p[1]||"Personagem 2",c=p[2]||"O Vilão",d=p[3]||"A Mãe";
-let caixa=document.getElementById("ep-"+id);
-caixa.innerHTML=`<h3>🎬 ${h.titulo} - Episódio ${ep}</h3>
-<p><b>CENA 1 - Depois do segredo</b><br>${a} fica a olhar para ${b}, sem acreditar.</p>
-<p><b>${a}:</b> "Então tu sempre soubeste a verdade?!"</p>
-<p><b>${b}:</b> "Eu tinha medo de te perder... perdoa-me."</p>
-<p><b>CENA 2 - A armadilha</b><br>${c} ouve tudo escondida e sorri.</p>
-<p><b>${c}:</b> "Agora vou usar este segredo contra vocês."</p>
-<p><b>CENA 3 - A mãe decide</b><br>${d} entra e bate a porta.</p>
-<p><b>${d}:</b> "Nesta casa quem manda sou eu!"</p>
-<p><b>CENA 4 - Final</b><br>${b} recebe mensagem: <i>"Eu sei quem matou o teu pai."</i></p>
-<p style="color:#d4af37"><b>🔥 CONTINUA NO EPISÓDIO ${ep+1}...</b></p>`;
-caixa.style.display="block";h.epAtual=ep;
-await db.collection("historias").doc(id).update({epAtual:ep});
-document.getElementById("b-"+id).innerText="🔥 Continuar Episódio "+(ep+1);
-caixa.scrollIntoView({behavior:"smooth"});
+function mostrar(){
+ var lista=[];
+ try{lista=JSON.parse(localStorage.getItem('minhasHistorias'))||[];}catch(e){lista=[];}
+ var div=document.getElementById('lista');
+ if(lista.length==0){
+   div.innerHTML='<p>Ainda não tens histórias guardadas.<br>Cria a primeira novelinha!</p>';
+   return;
+ }
+ div.innerHTML='';
+ lista.forEach(function(h,i){
+   var card=document.createElement('div');
+   card.className='card';
+   var titulo=document.createElement('h2');
+   titulo.textContent='🎬 '+h.nome;
+   var info=document.createElement('p');
+   info.textContent=h.tipo+' • '+h.data+'\n👥 '+h.personagens+'\n\n'+h.roteiro;
+   var gerar=document.createElement('a');
+   gerar.className='btn'; gerar.href='planos.html';
+   gerar.textContent='🎬 Gerar Vídeo do Episódio';
+   var apagar=document.createElement('button');
+   apagar.className='btn apagar'; apagar.textContent='🗑 Apagar História';
+   apagar.addEventListener('click',function(){
+     lista.splice(i,1);
+     localStorage.setItem('minhasHistorias',JSON.stringify(lista));
+     mostrar();
+   });
+   card.appendChild(titulo); card.appendChild(info);
+   card.appendChild(gerar); card.appendChild(apagar);
+   div.appendChild(card);
+ });
 }
-async function apagar(id){
-if(!confirm("Apagar mesmo esta história?"))return;
-await db.collection("historias").doc(id).delete();
-document.getElementById("c-"+id).remove();
-alert("História apagada. ✅");
-}
-</script></body></html>
+mostrar();
+</script>
+</body></html>

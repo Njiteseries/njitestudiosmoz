@@ -2,7 +2,7 @@
 <html lang="pt"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Criar - NJITE STUDIO</title>
+<title>Criar Minha História - NJITE STUDIO</title>
 <style>
 body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px}
 h1{color:#d4af37;text-align:center}
@@ -12,10 +12,17 @@ select,textarea,input{width:100%;padding:14px;margin:8px 0 18px;border:2px solid
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
 .menu a.ativo{color:#d4af37}
+footer{color:#888;text-align:center;margin-top:20px}
 </style></head><body>
-<h1>🎬 Criar Episódio</h1>
+<h1>🎬 Criar Minha História</h1>
 <label>Tipo de história</label>
-<select id="tipo"><option>Pessoas</option><option>Frutas</option><option>Animais</option><option>Objectos</option><option>Desenho Animado</option></select>
+<select id="tipo">
+<option>👩 Pessoas</option>
+<option>🍌 Frutas</option>
+<option>🐶 Animais</option>
+<option>🧸 Objectos</option>
+<option>🎨 Desenho Animado</option>
+</select>
 <label>Nome da tua novelinha</label>
 <input id="titulo" placeholder="Ex: O Segredo da Banana">
 <label>Conta a tua ideia</label>
@@ -24,6 +31,7 @@ select,textarea,input{width:100%;padding:14px;margin:8px 0 18px;border:2px solid
 <textarea id="pers" rows="3" placeholder="Ex: Banana Bento, Laranja Lúcia, Maçã má"></textarea>
 <button class="btn" onclick="criar()">✨ Criar Roteiro Grátis</button>
 <p id="msg" style="color:#d4af37;text-align:center"></p>
+<footer>NJITE STUDIO © 2026</footer>
 <div class="menu"><a href="index.html">Início</a><a class="ativo" href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
 <script>
 function criar(){
@@ -31,6 +39,6 @@ let h={tipo:tipo.value,titulo:titulo.value,ideia:ideia.value,pers:pers.value,dat
 if(!h.titulo||!h.ideia){msg.textContent="Preenche o nome e a ideia, Chefe.";return}
 let lista=JSON.parse(localStorage.getItem("historias")||"[]");lista.push(h);
 localStorage.setItem("historias",JSON.stringify(lista));
-msg.textContent="✅ História guardada! Em breve o roteiro aparece aqui.";
+msg.textContent="✅ História guardada! Vê em Minhas Histórias.";
 }
 </script></body></html>

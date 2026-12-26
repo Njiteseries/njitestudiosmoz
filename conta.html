@@ -7,21 +7,32 @@
 body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
 h1{color:#d4af37}
 .card{border:2px solid #d4af37;border-radius:14px;padding:20px;margin:16px 0;background:#111;text-align:left}
-.btn{display:block;padding:16px;background:#d4af37;color:#000;border-radius:14px;font-weight:bold;text-decoration:none;margin:12px 0}
+input{width:100%;padding:14px;margin:8px 0;border:2px solid #d4af37;border-radius:12px;background:#000;color:#fff;font-size:16px;box-sizing:border-box}
+.btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-weight:bold;text-decoration:none;margin:12px 0;box-sizing:border-box}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
 .menu a.ativo{color:#d4af37}
+footer{color:#888}
 </style></head><body>
 <h1>👤 Minha Conta</h1>
 <div class="card">
+<label><b>O teu e-mail</b></label>
+<input id="email" type="email" placeholder="exemplo@email.com">
+<button class="btn" onclick="guardar()">Guardar E-mail</button>
+<p id="msg" style="color:#d4af37"></p>
 <p><b>Plano:</b> Grátis</p>
-<p><b>Episódios grátis:</b> <span id="creditos">1</span></p>
 <p><b>Histórias criadas:</b> <span id="total">0</span></p>
 </div>
-<a class="btn" href="planos.html">💎 Ver Planos e Preços</a>
-<a class="btn" href="criar.html">🎬 Criar Episódio</a>
+<a class="btn" href="planos.html">💎 Ver Planos</a>
+<a class="btn" href="personagens.html">🎭 Personagens Prontas</a>
+<footer>NJITE STUDIO © 2026</footer>
 <div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a class="ativo" href="conta.html">Conta</a></div>
 <script>
-let lista=JSON.parse(localStorage.getItem("historias")||"[]");
-document.getElementById("total").textContent=lista.length;
+email.value=localStorage.getItem("email")||"";
+total.textContent=JSON.parse(localStorage.getItem("historias")||"[]").length;
+function guardar(){
+if(!email.value.includes("@")){msg.textContent="Escreve um e-mail válido.";return}
+localStorage.setItem("email",email.value);
+msg.textContent="✅ E-mail guardado: "+email.value;
+}
 </script></body></html>

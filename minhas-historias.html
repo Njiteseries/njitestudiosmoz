@@ -10,7 +10,10 @@ h1{color:#d4af37;text-align:center}
 .card h2{color:#d4af37;margin:0 0 8px}
 .meta{color:#ccc}
 .btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-size:18px;font-weight:bold;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:20px}
-.apagar{width:100%;padding:13px;background:#300;color:#ff8080;border:2px solid #f00;border-radius:12px;font-size:16px;font-weight:bold;margin-top:14px}
+.continuar{width:100%;padding:15px;background:#d4af37;color:#000;border:0;border-radius:12px;font-size:17px;font-weight:bold;margin-top:14px}
+.apagar{width:100%;padding:13px;background:#300;color:#ff8080;border:2px solid #f00;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px}
+.ep{border-top:2px solid #d4af37;margin-top:16px;padding-top:10px;display:none}
+.ep h3{color:#d4af37}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
 .menu a.ativo{color:#d4af37}
@@ -27,6 +30,7 @@ footer{color:#888;text-align:center;margin-top:20px}
 <script>
 firebase.initializeApp({apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",authDomain:"njitestudiosmoz-90139.firebaseapp.com",projectId:"njitestudiosmoz-90139",storageBucket:"njitestudiosmoz-90139.firebasestorage.app",messagingSenderId:"705725537434",appId:"1:705725537434:web:ce54728ab9698c852dd323"});
 const auth=firebase.auth(),db=firebase.firestore();
+let historias={};
 auth.onAuthStateChanged(async u=>{
 if(!u){lista.innerHTML="Primeiro entra na tua Conta.";return}
 let snap=await db.collection("historias").where("uid","==",u.uid).get();
@@ -34,21 +38,26 @@ if(snap.empty){lista.innerHTML="Ainda não tens histórias. Cria a primeira! �
 let docs=snap.docs.sort((a,b)=>(b.data().data||"").localeCompare(a.data().data||""));
 lista.innerHTML="";
 docs.forEach(d=>{
-let h=d.data();
+let h=d.data();historias[d.id]=h;
 let data=h.data?new Date(h.data).toLocaleDateString("pt-PT"):"";
+let ep=h.epAtual||1;
 lista.innerHTML+=`<div class="card" id="c-${d.id}">
 <h2>${h.titulo}</h2>
-<p class="meta">🍌 ${h.tipo} • ${data}</p>
+<p class="meta">🍌 ${h.tipo} • ${data} • Episódio ${ep}</p>
 <p>${h.ideia}</p>
 <p><b>Personagens:</b> ${h.pers}</p>
-<button class="apagar" onclick="apagar('${d.id}','${h.titulo.replace(/'/g,"")}')">🗑️ Apagar História</button>
+<button class="continuar" id="b-${d.id}" onclick="continuar('${d.id}')">🔥 Continuar Episódio ${ep+1}</button>
+<div class="ep" id="ep-${d.id}"></div>
+<button class="apagar" onclick="apagar('${d.id}')">🗑️ Apagar História</button>
 </div>`;
 });
 });
-async function apagar(id,titulo){
-if(!confirm("Apagar mesmo '"+titulo+"'? Não dá para voltar atrás."))return;
-await db.collection("historias").doc(id).delete();
-document.getElementById("c-"+id).remove();
-alert("História apagada. ✅");
-}
-</script></body></html>
+async function continuar(id){
+let h=historias[id];
+let ep=(h.epAtual||1)+1;
+let p=h.pers.split(",").map(x=>x.trim()).filter(Boolean);
+let a=p[0]||"Personagem Principal",b=p[1]||"Personagem 2",c=p[2]||"O Vilão",d=p[3]||"A Mãe";
+let caixa=document.getElementById("ep-"+id);
+caixa.innerHTML=`<h3>🎬 ${h.titulo} - Episódio ${ep}</h3>
+<p><b>CENA 1 - Depois do segredo</b><br>${a} fica a olhar para ${b}, sem acreditar no que descobriu.</p>
+<p><b>${a}:</b> "Então tu

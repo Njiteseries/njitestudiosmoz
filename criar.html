@@ -9,6 +9,8 @@ h1{color:#d4af37;text-align:center}
 label{color:#d4af37;font-weight:bold}
 select,textarea,input{width:100%;padding:14px;margin:8px 0 18px;border:2px solid #d4af37;border-radius:12px;background:#111;color:#fff;font-size:16px;box-sizing:border-box}
 .btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-size:18px;font-weight:bold}
+#roteiro{border:2px solid #d4af37;border-radius:14px;padding:18px;margin-top:20px;background:#111;line-height:1.7;display:none}
+#roteiro h2{color:#d4af37}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
 .menu a.ativo{color:#d4af37}
@@ -16,29 +18,38 @@ footer{color:#888;text-align:center;margin-top:20px}
 </style></head><body>
 <h1>🎬 Criar Minha História</h1>
 <label>Tipo de história</label>
-<select id="tipo">
-<option>👩 Pessoas</option>
-<option>🍌 Frutas</option>
-<option>🐶 Animais</option>
-<option>🧸 Objectos</option>
-<option>🎨 Desenho Animado</option>
-</select>
+<select id="tipo"><option>Pessoas</option><option>Frutas</option><option>Animais</option><option>Objectos</option><option>Desenho Animado</option></select>
 <label>Nome da tua novelinha</label>
 <input id="titulo" placeholder="Ex: O Segredo da Banana">
 <label>Conta a tua ideia</label>
 <textarea id="ideia" rows="5" placeholder="Ex: Uma banana rica apaixona-se por uma laranja pobre..."></textarea>
-<label>Personagens</label>
-<textarea id="pers" rows="3" placeholder="Ex: Banana Bento, Laranja Lúcia, Maçã má"></textarea>
+<label>Personagens (separa por vírgula)</label>
+<textarea id="pers" rows="3" placeholder="Ex: Banana Bento, Laranja Lúcia, Maçã Má"></textarea>
 <button class="btn" onclick="criar()">✨ Criar Roteiro Grátis</button>
-<p id="msg" style="color:#d4af37;text-align:center"></p>
+<div id="roteiro"></div>
 <footer>NJITE STUDIO © 2026</footer>
 <div class="menu"><a href="index.html">Início</a><a class="ativo" href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
 <script>
 function criar(){
-let h={tipo:tipo.value,titulo:titulo.value,ideia:ideia.value,pers:pers.value,data:new Date().toLocaleDateString()};
-if(!h.titulo||!h.ideia){msg.textContent="Preenche o nome e a ideia, Chefe.";return}
-let lista=JSON.parse(localStorage.getItem("historias")||"[]");lista.push(h);
+if(!titulo.value||!ideia.value){alert("Preenche o nome e a ideia, Chefe.");return}
+let p=pers.value.split(",").map(x=>x.trim()).filter(Boolean);
+if(!p.length)p=["Personagem Principal","Personagem 2"];
+let a=p[0],b=p[1]||p[0],c=p[2]||"O Vilão";
+let texto=`<h2>🎬 ${titulo.value}</h2>
+<p><b>Tipo:</b> ${tipo.value} • <b>Episódio 1</b></p>
+<p><b>CENA 1 - O começo</b><br>${ideia.value}</p>
+<p><b>${a}:</b> "Hoje a minha vida vai mudar para sempre..."</p>
+<p><b>CENA 2 - O encontro</b><br>${a} encontra ${b} pela primeira vez. Os olhares cruzam-se.</p>
+<p><b>${b}:</b> "Quem és tu? Nunca te vi por aqui..."</p>
+<p><b>CENA 3 - O problema</b><br>${c} aparece e estraga tudo.</p>
+<p><b>${c}:</b> "Vocês nunca vão ficar juntos! Nunca!"</p>
+<p><b>CENA 4 - Final do episódio</b><br>${a} descobre um segredo chocante...</p>
+<p><b>${a}:</b> "Não pode ser... então era verdade?!"</p>
+<p style="color:#d4af37"><b>🔥 CONTINUA NO EPISÓDIO 2...</b></p>`;
+roteiro.innerHTML=texto;roteiro.style.display="block";
+let lista=JSON.parse(localStorage.getItem("historias")||"[]");
+lista.push({tipo:tipo.value,titulo:titulo.value,ideia:ideia.value,pers:pers.value,data:new Date().toLocaleDateString()});
 localStorage.setItem("historias",JSON.stringify(lista));
-msg.textContent="✅ História guardada! Vê em Minhas Histórias.";
+roteiro.scrollIntoView({behavior:"smooth"});
 }
 </script></body></html>

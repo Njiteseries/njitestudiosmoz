@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administrador - NJITE STUDIO</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
+h1,h2{color:#d4af37}
+.card{border:2px solid #d4af37;border-radius:14px;padding:20px;margin:16px 0;background:#111;text-align:left}
+input{width:100%;padding:14px;margin:8px 0;border:2px solid #d4af37;border-radius:12px;background:#000;color:#fff;font-size:16px;box-sizing:border-box}
+.btn{display:block;width:100%;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-weight:bold;text-decoration:none;margin:12px 0;box-sizing:border-box}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
+.menu a{color:#fff;text-decoration:none}
+footer{color:#888}
+</style></head><body>
+<h1>👑 Administrador</h1>
+<div id="login" class="card">
+<label><b>Palavra-passe do Administrador</b></label>
+<input id="pass" type="password" placeholder="Palavra-passe secreta">
+<button class="btn" onclick="entrar()">Entrar</button>
+<p id="erro" style="color:red"></p>
+</div>
+<div id="painel" style="display:none">
+<div class="card">
+<h2>📊 Resumo</h2>
+<p><b>Conta neste telemóvel:</b> <span id="quem">-</span></p>
+<p><b>E-mail:</b> <span id="mail">-</span></p>
+<p><b>Histórias criadas aqui:</b> <span id="total">0</span></p>
+</div>
+<div class="card"><h2>📚 Histórias</h2><div id="lista"></div></div>
+<div class="card">
+<h2>💎 Planos</h2>
+<p>Básico: 3,80 USD/mês, 20 personagens</p>
+<p>Criador: 12,70 USD/mês, 60 personagens</p>
+<p>Pro: 31,80 USD/mês, mais de 200 personagens</p>
+<p>Pagamento: M-Pesa, e-Mola ou USDT, comprovativo no WhatsApp com e-mail da conta.</p>
+</div>
+<a class="btn" href="planos.html">Ver Planos</a>
+<a class="btn" href="personagens.html">Ver Personagens</a>
+<a class="btn" href="index.html">Voltar ao Site</a>
+</div>
+<footer>NJITE STUDIO © 2026</footer>
+<div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
+<script>
+function entrar(){
+if(pass.value!=="CHEFE2026"){erro.textContent="Palavra-passe errada.";return}
+login.style.display="none";painel.style.display="block";
+quem.textContent=localStorage.getItem("nome")||"-";
+mail.textContent=localStorage.getItem("email")||"-";
+let h=JSON.parse(localStorage.getItem("historias")||"[]");
+total.textContent=h.length;
+lista.innerHTML=h.length?h.map(x=>"<p>🎬 <b>"+x.titulo+"</b> ("+x.tipo+") - "+x.data+"</p>").join(""):"<p>Sem histórias neste telemóvel.</p>";
+}
+</script></body></html>

@@ -29,13 +29,20 @@ footer{color:#888;text-align:center;margin-top:20px}
 <div id="roteiro"></div>
 <footer>NJITE STUDIO © 2026</footer>
 <div class="menu"><a href="index.html">Início</a><a class="ativo" href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-function criar(){
-if(!titulo.value||!ideia.value){alert("Preenche o nome e a ideia, Chefe.");return}
+firebase.initializeApp({apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",authDomain:"njitestudiosmoz-90139.firebaseapp.com",projectId:"njitestudiosmoz-90139",storageBucket:"njitestudiosmoz-90139.firebasestorage.app",messagingSenderId:"705725537434",appId:"1:705725537434:web:ce54728ab9698c852dd323"});
+const auth=firebase.auth(),db=firebase.firestore();
+async function criar(){
+let u=auth.currentUser;
+if(!u){alert("Primeiro entra na tua Conta, Chefe.");location.href="conta.html";return}
+if(!titulo.value||!ideia.value){alert("Preenche o nome e a ideia.");return}
 let p=pers.value.split(",").map(x=>x.trim()).filter(Boolean);
 if(!p.length)p=["Personagem Principal","Personagem 2"];
 let a=p[0],b=p[1]||p[0],c=p[2]||"O Vilão";
-let texto=`<h2>🎬 ${titulo.value}</h2>
+roteiro.innerHTML=`<h2>🎬 ${titulo.value}</h2>
 <p><b>Tipo:</b> ${tipo.value} • <b>Episódio 1</b></p>
 <p><b>CENA 1 - O começo</b><br>${ideia.value}</p>
 <p><b>${a}:</b> "Hoje a minha vida vai mudar para sempre..."</p>
@@ -45,11 +52,10 @@ let texto=`<h2>🎬 ${titulo.value}</h2>
 <p><b>${c}:</b> "Vocês nunca vão ficar juntos! Nunca!"</p>
 <p><b>CENA 4 - Final do episódio</b><br>${a} descobre um segredo chocante...</p>
 <p><b>${a}:</b> "Não pode ser... então era verdade?!"</p>
-<p style="color:#d4af37"><b>🔥 CONTINUA NO EPISÓDIO 2...</b></p>`;
-roteiro.innerHTML=texto;roteiro.style.display="block";
-let lista=JSON.parse(localStorage.getItem("historias")||"[]");
-lista.push({tipo:tipo.value,titulo:titulo.value,ideia:ideia.value,pers:pers.value,data:new Date().toLocaleDateString()});
-localStorage.setItem("historias",JSON.stringify(lista));
+<p style="color:#d4af37"><b>🔥 CONTINUA NO EPISÓDIO 2...</b></p>
+<p>✅ História guardada na tua conta.</p>`;
+roteiro.style.display="block";
+await db.collection("historias").add({uid:u.uid,email:u.email,tipo:tipo.value,titulo:titulo.value,ideia:ideia.value,pers:pers.value,data:new Date().toISOString()});
 roteiro.scrollIntoView({behavior:"smooth"});
 }
 </script></body></html>

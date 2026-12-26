@@ -9,6 +9,7 @@ h1{color:#d4af37}
 .card{border:2px solid #d4af37;border-radius:14px;padding:20px;background:#111;margin:16px 0;text-align:left;white-space:pre-line}
 .card h2{color:#d4af37;margin:0 0 8px}
 .btn{display:block;padding:16px;background:#d4af37;color:#000;border:0;border-radius:14px;font-weight:bold;text-decoration:none;margin-top:14px;width:100%;font-size:16px;box-sizing:border-box;text-align:center}
+.outro{background:#1e88e5;color:#fff}
 .apagar{background:#8b0000;color:#fff}
 .menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
 .menu a{color:#fff;text-decoration:none}
@@ -39,6 +40,10 @@ function mostrar(){
    var gerar=document.createElement('a');
    gerar.className='btn'; gerar.href='planos.html';
    gerar.textContent='🎬 Gerar Vídeo do Episódio';
+   var outro=document.createElement('a');
+   outro.className='btn outro';
+   outro.href='criar.html?nome='+encodeURIComponent(h.nome)+'&personagem='+encodeURIComponent(h.personagens)+'&tipo='+encodeURIComponent(h.tipo);
+   outro.textContent='➕ Criar Outro Episódio';
    var apagar=document.createElement('button');
    apagar.className='btn apagar'; apagar.textContent='🗑 Apagar História';
    apagar.addEventListener('click',function(){
@@ -47,7 +52,7 @@ function mostrar(){
      mostrar();
    });
    card.appendChild(titulo); card.appendChild(info);
-   card.appendChild(gerar); card.appendChild(apagar);
+   card.appendChild(gerar); card.appendChild(outro); card.appendChild(apagar);
    div.appendChild(card);
  });
 }

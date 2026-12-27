@@ -181,4 +181,31 @@ document.getElementById('pedBtn').onclick=function(){
   msg.innerHTML='✅ Pedido enviado!<br>Plano: <b>'+planos[m[1]]+'</b><br>Aguarda a aprovação do administrador.';
  }).catch(function(e){msg.textContent='❌ Erro: '+e.message;});
 };
+</script><script>
+(function(){
+ if(!firebase.apps.length){
+  firebase.initializeApp({apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",authDomain:"njitestudiosmoz-90139.firebaseapp.com",projectId:"njitestudiosmoz-90139",storageBucket:"njitestudiosmoz-90139.firebasestorage.app",messagingSenderId:"705725537434",appId:"1:705725537434:web:ce54728ab9698c852dd323"});
+ }
+ var id=localStorage.getItem('pedidoId');
+ if(!id)return;
+ var caixa=document.createElement('div');
+ caixa.style.cssText='max-width:420px;margin:20px auto;padding:18px;border:2px solid #d4af37;border-radius:16px;background:#111;color:#fff;text-align:center;font-size:17px';
+ caixa.textContent='⏳ A verificar o teu pedido...';
+ document.body.appendChild(caixa);
+ firebase.firestore().collection('pedidos').doc(id).onSnapshot(function(doc){
+  if(!doc.exists){caixa.textContent='⚠️ Pedido não encontrado.';return;}
+  var p=doc.data();
+  if(p.estado==='aprovado'){
+   localStorage.setItem('planoAtivo',p.tipo);
+   localStorage.setItem('planoNome',p.plano);
+   localStorage.setItem('codigoAtivo',p.codigo);
+   caixa.innerHTML='🎉 <b>Plano '+p.plano+' ativo!</b><br>Código: '+p.codigo+'<br>Já podes usar os teus benefícios.';
+  }else if(p.estado==='rejeitado'){
+   localStorage.removeItem('planoAtivo');
+   caixa.innerHTML='❌ Pedido rejeitado.<br>Confirma o pagamento e o código com o administrador.';
+  }else{
+   caixa.innerHTML='⏳ Pedido do plano <b>'+p.plano+'</b> em análise.<br>Aguarda a aprovação do administrador.';
+  }
+ },function(e){caixa.textContent='❌ Erro: '+e.message;});
+})();
 </script></body></html>

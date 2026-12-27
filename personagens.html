@@ -1,22 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personagens Prontas - NJITE STUDIO</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px 20px 90px;text-align:center}
+h1{color:#d4af37}
+h2{color:#d4af37;margin-top:30px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+.filtro{border:2px solid #d4af37;border-radius:30px;padding:12px 20px;background:#111;color:#fff;font-weight:bold}
+.activo{background:#d4af37;color:#000}
+.grelha{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:2px solid #d4af37;border-radius:14px;padding:24px 10px;background:#111;color:#fff;text-decoration:none}
+.card span{font-size:55px;display:block;margin-bottom:12px}
+.btn{display:block;padding:18px;background:#d4af37;color:#000;border-radius:14px;font-weight:bold;font-size:18px;margin:25px 0;text-decoration:none}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
+.menu a{color:#fff;text-decoration:none}
+footer{color:#888}
+</style></head><body>
+
+<h1>🎭 Personagens Prontas</h1>
+<p>Básico: 20 • Criador: 60 • Pro: mais de 200</p>
+<p>Toca num personagem para usar no teu episódio.</p>
+
+<div class="filtros">
+<button type="button" class="filtro activo" onclick="filtrar('Todos',this)">Todos</button>
+<button type="button" class="filtro" onclick="filtrar('Pessoas',this)">Pessoas</button>
+<button type="button" class="filtro" onclick="filtrar('Frutas',this)">Frutas</button>
+<button type="button" class="filtro" onclick="filtrar('Animais',this)">Animais</button>
+<button type="button" class="filtro" onclick="filtrar('Objectos',this)">Objectos</button>
+</div>
+
+<div class="seccao" data-tipo="Frutas">
+<h2>🍌 Frutas</h2>
+<div class="grelha">
+<a class="card" href="criar.html?tipo=Frutas&personagem=Banana Bento"><span>🍌</span>Banana Bento<br>Rico e apaixonado</a>
+<a class="card" href="criar.html?tipo=Frutas&personagem=Laranja Lúcia"><span>🍊</span>Laranja Lúcia<br>Pobre e sonhadora</a>
+<a class="card" href="criar.html?tipo=Frutas&personagem=Maçã Má"><span>🍎</span>Maçã Má<br>A vilã</a>
+<a class="card" href="criar.html?tipo=Frutas&personagem=Morango Mia"><span>🍓</span>Morango Mia<br>A melhor amiga</a>
+</div>
+</div>
+
+<div class="seccao" data-tipo="Pessoas">
+<h2>👩🏾 Pessoas</h2>
+<div class="grelha">
+<a class="card" href="criar.html?tipo=Pessoas&personagem=Mãe Njite"><span>👩🏾</span>Mãe Njite</a>
+<a class="card" href="criar.html?tipo=Pessoas&personagem=Pai Mário"><span>👨🏾</span>Pai Mário</a>
+<a class="card" href="criar.html?tipo=Pessoas&personagem=Avó Rosa"><span>👵🏾</span>Avó Rosa</a>
+<a class="card" href="criar.html?tipo=Pessoas&personagem=Rainha Nampula"><span>👑</span>Rainha Nampula</a>
+</div>
+</div>
+
+<div class="seccao" data-tipo="Animais">
+<h2>🐶 Animais</h2>
+<div class="grelha">
+<a class="card" href="criar.html?tipo=Animais&personagem=Cão Boby"><span>🐶</span>Cão Boby</a>
+<a class="card" href="criar.html?tipo=Animais&personagem=Gata Mia"><span>🐱</span>Gata Mia</a>
+<a class="card" href="criar.html?tipo=Animais&personagem=Galinha Gigi"><span>🐔</span>Galinha Gigi</a>
+<a class="card" href="criar.html?tipo=Animais&personagem=Leão Rei"><span>🦁</span>Leão Rei</a>
+</div>
+</div>
+
+<div class="seccao" data-tipo="Objectos">
+<h2>🧸 Objectos</h2>
+<div class="grelha">
+<a class="card" href="criar.html?tipo=Objectos&personagem=Urso Tedy"><span>🧸</span>Urso Tedy</a>
+<a class="card" href="criar.html?tipo=Objectos&personagem=Carro Vrum"><span>🚗</span>Carro Vrum</a>
+<a class="card" href="criar.html?tipo=Objectos&personagem=Telefone Telo"><span>📱</span>Telefone Telo</a>
+<a class="card" href="criar.html?tipo=Objectos&personagem=Guitarra Gita"><span>🎸</span>Guitarra Gita</a>
+</div>
+</div>
+
+<a class="btn" href="planos.html">💎 Ver Planos</a>
+<footer>NJITE STUDIO © 2026</footer>
+<div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
+
 <script>
-document.addEventListener('click',function(e){
- var card=e.target.closest('a,button,.card');
- if(!card)return;
- var texto=(card.innerText||'').trim();
- if(!texto||texto.indexOf('Ver Planos')>=0)return;
- var nome=texto.split('\n')[0].trim();
- var titulos=document.querySelectorAll('h2');
- var tipo='Pessoas';
- for(var i=0;i<titulos.length;i++){
-  if(titulos[i].compareDocumentPosition(card)&4){
-   var t=titulos[i].innerText;
-   if(t.indexOf('Frutas')>=0)tipo='Frutas';
-   if(t.indexOf('Pessoas')>=0)tipo='Pessoas';
-   if(t.indexOf('Animais')>=0)tipo='Animais';
-   if(t.indexOf('Objectos')>=0)tipo='Objectos';
-  }
+function filtrar(tipo,botao){
+ var botoes=document.querySelectorAll('.filtro');
+ for(var i=0;i<botoes.length;i++)botoes[i].className='filtro';
+ botao.className='filtro activo';
+ var seccoes=document.querySelectorAll('.seccao');
+ for(var j=0;j<seccoes.length;j++){
+  seccoes[j].style.display=(tipo=='Todos'||seccoes[j].getAttribute('data-tipo')==tipo)?'block':'none';
  }
- e.preventDefault();
- location.href='criar.html?tipo='+encodeURIComponent(tipo)+'&personagem='+encodeURIComponent(nome);
-});
+}
 </script>
+</body></html>

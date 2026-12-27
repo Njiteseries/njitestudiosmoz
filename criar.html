@@ -69,4 +69,15 @@ if(nomeParam){
 }
 if(tipoParam)document.getElementById('tipo').value=tipoParam;
 </script>
+<script>
+var tipo=new URLSearchParams(location.search).get('tipo');
+if(tipo){
+ var caixa=document.querySelector('select');
+ if(caixa){
+  for(var i=0;i<caixa.options.length;i++){
+   if(caixa.options[i].text.trim()==tipo){caixa.selectedIndex=i;break;}
+  }
+ }
+}
+</script>
 </body></html>

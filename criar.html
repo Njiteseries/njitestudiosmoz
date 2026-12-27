@@ -97,4 +97,34 @@ if(menu){
  var links=menu.querySelectorAll('a');
  for(var i=0;i<links.length;i++)links[i].style.fontSize='13px';
 }
+</script><script>
+var campo=null;
+var campos=document.querySelectorAll('input,textarea');
+for(var i=0;i<campos.length;i++){
+ var t=(campos[i].placeholder||'')+(campos[i].id||'')+(campos[i].name||'');
+ if(t.toLowerCase().indexOf('personag')>-1)campo=campos[i];
+}
+if(!campo && campos.length>1)campo=campos[1];
+if(campo){
+ var nomes=['Mãe','Pai','Filho','Filha','Avó','Avô','Cão Boby','Gato','Banana','Maçã','Rei','Rainha'];
+ var caixa=document.createElement('div');
+ caixa.innerHTML='<p style="color:#d4af37;font-weight:bold">🎭 Escolhe os personagens (podes tocar em vários):</p>';
+ caixa.style.cssText='margin:15px 0;text-align:center';
+ campo.parentNode.insertBefore(caixa,campo.nextSibling);
+ var escolhidos=campo.value?campo.value.split(',').map(function(x){return x.trim();}).filter(Boolean):[];
+ function atualizar(){campo.value=escolhidos.join(', ');}
+ nomes.forEach(function(nome){
+  var b=document.createElement('button');
+  b.type='button';b.textContent=nome;
+  b.style.cssText='margin:5px;padding:10px 14px;border-radius:20px;border:2px solid #d4af37;background:#111;color:#fff;font-size:15px';
+  function pintar(){b.style.background=escolhidos.indexOf(nome)>-1?'#d4af37':'#111';b.style.color=escolhidos.indexOf(nome)>-1?'#000':'#fff';}
+  pintar();
+  b.onclick=function(){
+   var p=escolhidos.indexOf(nome);
+   if(p>-1)escolhidos.splice(p,1);else escolhidos.push(nome);
+   pintar();atualizar();
+  };
+  caixa.appendChild(b);
+ });
+}
 </script></body></html>

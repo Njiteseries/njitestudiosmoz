@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - NJITE STUDIO</title>
+<style>
+body{background:#000;color:#fff;font-family:Arial;padding:20px;text-align:center}
+input{width:92%;max-width:380px;padding:14px;margin:7px;border-radius:10px;border:2px solid #d4af37;background:#111;color:#fff}
+button{padding:14px 22px;margin:6px;border:0;border-radius:12px;font-weight:bold;background:#d4af37;color:#000}
+.card{max-width:420px;margin:15px auto;padding:18px;border:2px solid #d4af37;border-radius:16px;background:#111;text-align:left}
+.aprovar{background:#25d366}.rejeitar{background:#e53935;color:#fff}
+</style></head><body>
+<h1 style="color:#d4af37">👑 Administrador</h1>
+<div id="login">
+<input id="email" placeholder="E-mail do administrador">
+<input id="senha" type="password" placeholder="Senha">
+<br><button onclick="entrar()">Entrar</button>
+<p id="msg"></p></div>
+<div id="painel" style="display:none">
+<p id="quem"></p>
+<button onclick="carregar()">🔄 Atualizar pedidos</button>
+<button onclick="firebase.auth().signOut()">Sair</button>
+<div id="lista"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",authDomain:"njitestudiosmoz-90139.firebaseapp.com",projectId:"njitestudiosmoz-90139",storageBucket:"njitestudiosmoz-90139.firebasestorage.app",messagingSenderId:"705725537434",appId:"1:705725537434:web:ce54728ab9698c852dd323"});
+var db=firebase.firestore();
+function entrar(){
+ firebase.auth().signInWithEmailAndPassword(
+  document.getElementById('email').value.trim(),
+  document.getElementById('senha').value
+ ).catch(function(e){document.getElementById('msg').textContent='❌ '+e.message;});
+}
+firebase.auth().onAuthStateChanged(function(u){
+ if(u&&u.email==='njitestudiosmoz@gmail.com'){
+  document.getElementById('login').style.display='none';
+  document.getElementById('painel').style.display='block';
+  document.getElementById('quem').textContent='Olá, '+u.email;
+  carregar();
+ }else if(u){
+  document.getElementById('msg').textContent='⛔ Esta conta não é administradora.';
+  firebase.auth().signOut();
+ }else{
+  document.getElementById('login').style.display='block';
+  document.getElementById('painel').style.display='none';
+ }
+});
+function carregar(){
+ var lista=document.getElementById('lista');
+ lista.innerHTML='<p>⏳ A carregar...</p>';
+ db.collection('pedidos').where('estado','==','pendente').get()
+ .then(function(snap){
+  if(snap.empty){lista.innerHTML='<p>✅ Nenhum pedido pendente.</p>';return;}
+  lista.innerHTML='';
+  snap.forEach(function(doc){
+   var p=doc.data(),d=document.createElement('div');
+   d.className='card';
+   var t=document.createElement('div');
+   t.textContent='👤 '+p.nome+' | 📱 '+p.whatsapp;
+   var c=document.createElement('div');
+   c.textContent='🎟️ '+p.codigo+' | Plano: '+p.plano;
+   var b1=document.createElement('button');
+   b1.className='aprovar';b1.textContent='✅ Aprovar';
+   b1.onclick=function(){decidir(doc.id,'aprovado');};
+   var b2=document.createElement('button');
+   b2.className='rejeitar';b2.textContent='❌ Rejeitar';
+   b2.onclick=function(){decidir(doc.id,'rejeitado');};
+   d.appendChild(t);d.appendChild(c);d.appendChild(b1);d.appendChild(b2);
+   lista.appendChild(d);
+  });
+ }).catch(function(e){lista.innerHTML='<p>❌ '+e.message+'</p>';});
+}
+function decidir(id,estado){
+ db.collection('pedidos').doc(id).update({estado:estado,
+  decididoEm:firebase.firestore.FieldValue.serverTimestamp()})
+ .then(carregar)
+ .catch(function(e){alert('Erro: '+e.message);});
+}
+</script></body></html>

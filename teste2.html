@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste NJITE 2</title>
+<style>body{margin:0;background:#000;color:#fff;font-family:Arial;padding:20px}h1{color:#d4af37;text-align:center}textarea{width:100%;box-sizing:border-box;padding:14px;border:2px solid #d4af37;border-radius:14px;background:#111;color:#fff;font-size:16px}button{width:100%;padding:16px;margin-top:14px;border:0;border-radius:14px;background:#d4af37;font-size:18px;font-weight:bold}img{width:100%;margin-top:16px;border-radius:14px}#estado{text-align:center;color:#d4af37;white-space:pre-wrap;word-break:break-all}</style>
+</head><body>
+<h1>🎬 Teste NJITE 2</h1>
+<textarea id="prompt" rows="4">Mulher moçambicana forte, mãe divorciada, em casa simples em Nampula, luz de cinema, foto realista</textarea>
+<button onclick="gerar()">Gerar Imagem</button>
+<p id="estado"></p><div id="resultado"></div>
+<script>
+async function gerar(){
+ var e=document.getElementById('estado'),r=document.getElementById('resultado');
+ e.textContent='A gerar... espera ⏳';r.innerHTML='';
+ try{
+  var resp=await fetch('https://royal-forest-a3f8.njitestudiosmoz.workers.dev/imagem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:document.getElementById('prompt').value,formato:'9:16'})});
+  var texto=await resp.text();
+  e.textContent='Resposta: '+texto;
+  var m=texto.match(/https?:\/\/[^"\\ ]+/);
+  if(m)r.innerHTML='<img src="'+m[0]+'">';
+ }catch(err){e.textContent='Erro: '+err.message;}
+}
+</script></body></html>

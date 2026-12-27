@@ -100,4 +100,11 @@ footer{color:#888;margin-top:30px}
 
 <footer>NJITE STUDIO © 2026<br>Da ideia ao episódio<br>Feito em Moçambique 🇲🇿</footer>
 <div class="menu"><a href="index.html">Início</a><a href="criar.html">Criar</a><a href="minhas-historias.html">Minhas Histórias</a><a href="conta.html">Conta</a></div>
-</body></html>
+<script>
+var menu=document.querySelector('.menu');
+if(menu){
+ menu.innerHTML='<a href="index.html">Início</a><a href="criar.html">Criar</a><a href="personagens.html">Personagens</a><a href="minhas-historias.html">Histórias</a><a href="planos.html">Planos</a><a href="conta.html">Conta</a>';
+ var links=menu.querySelectorAll('a');
+ for(var i=0;i<links.length;i++)links[i].style.fontSize='13px';
+}
+</script></body></html>

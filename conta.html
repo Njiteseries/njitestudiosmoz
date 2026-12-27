@@ -138,4 +138,47 @@ if(menu){
  var links=menu.querySelectorAll('a');
  for(var i=0;i<links.length;i++)links[i].style.fontSize='13px';
 }
+</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+if(!firebase.apps.length){
+ firebase.initializeApp({
+  apiKey:"AIzaSyByw2NV_ty0pwhYvvVchxMk5qKGrDHetqg",
+  authDomain:"njitestudiosmoz-90139.firebaseapp.com",
+  projectId:"njitestudiosmoz-90139",
+  storageBucket:"njitestudiosmoz-90139.firebasestorage.app",
+  messagingSenderId:"705725537434",
+  appId:"1:705725537434:web:ce54728ab9698c852dd323"
+ });
+}
+var db=firebase.firestore();
+var caixa=document.createElement('div');
+caixa.style.cssText='max-width:420px;margin:25px auto;padding:20px;border:2px solid #d4af37;border-radius:16px;background:#111;color:#fff;text-align:center';
+caixa.innerHTML='<h2 style="color:#d4af37">🔓 Ativar Plano</h2>'+
+'<p>Escreve o código que recebeste depois do pagamento. O administrador vai aprovar o desbloqueio.</p>'+
+'<input id="pedNome" placeholder="O teu nome" style="width:92%;padding:13px;margin:7px;border-radius:10px">'+
+'<input id="pedWhats" placeholder="O teu WhatsApp" style="width:92%;padding:13px;margin:7px;border-radius:10px">'+
+'<input id="pedCodigo" placeholder="NJITE-PC-0000001-26" style="width:92%;padding:13px;margin:7px;border-radius:10px;text-transform:uppercase">'+
+'<button id="pedBtn" style="width:96%;padding:15px;margin-top:10px;background:#d4af37;color:#000;border:0;border-radius:12px;font-weight:bold;font-size:16px">Pedir Desbloqueio</button>'+
+'<p id="pedMsg"></p>';
+document.body.appendChild(caixa);
+document.getElementById('pedBtn').onclick=function(){
+ var nome=document.getElementById('pedNome').value.trim();
+ var whats=document.getElementById('pedWhats').value.trim();
+ var codigo=document.getElementById('pedCodigo').value.trim().toUpperCase();
+ var msg=document.getElementById('pedMsg');
+ var m=codigo.match(/^NJITE-(PB|PC|PR|PE)-([0-9]{7})-([0-9]{2})$/);
+ if(!nome||!whats){msg.textContent='⚠️ Escreve o teu nome e WhatsApp.';return;}
+ if(!m){msg.textContent='⚠️ Código inválido. Exemplo: NJITE-PC-0000001-26';return;}
+ var planos={PB:'Básico',PC:'Criador',PR:'Pro',PE:'Episódio Extra'};
+ msg.textContent='⏳ A enviar pedido...';
+ db.collection('pedidos').add({
+  nome:nome,whatsapp:whats,codigo:codigo,tipo:m[1],plano:planos[m[1]],
+  numero:parseInt(m[2]),ano:m[3],estado:'pendente',
+  criadoEm:firebase.firestore.FieldValue.serverTimestamp()
+ }).then(function(doc){
+  localStorage.setItem('pedidoId',doc.id);
+  msg.innerHTML='✅ Pedido enviado!<br>Plano: <b>'+planos[m[1]]+'</b><br>Aguarda a aprovação do administrador.';
+ }).catch(function(e){msg.textContent='❌ Erro: '+e.message;});
+};
 </script></body></html>

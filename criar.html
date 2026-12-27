@@ -80,4 +80,14 @@ if(tipo){
  }
 }
 </script>
-</body></html>
+<script>
+var personagem=new URLSearchParams(location.search).get('personagem');
+if(personagem){
+ var campos=document.querySelectorAll('input,textarea');
+ for(var i=0;i<campos.length;i++){
+  if((campos[i].placeholder||'').toLowerCase().indexOf('personagens')>=0){
+   campos[i].value=personagem; break;
+  }
+ }
+}
+</script></body></html>

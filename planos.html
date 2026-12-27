@@ -79,4 +79,18 @@ if(menu){
  var links=menu.querySelectorAll('a');
  for(var i=0;i<links.length;i++)links[i].style.fontSize='13px';
 }
+</script><script>
+var numero='258876447578';
+var botoes=document.querySelectorAll('a,button');
+for(var i=0;i<botoes.length;i++){
+ if(botoes[i].textContent.indexOf('Comprar')>-1){
+  var cartao=botoes[i];
+  while(cartao && cartao.textContent.indexOf('USD')==-1)cartao=cartao.parentElement;
+  var texto=cartao?cartao.textContent.replace(/\s+/g,' ').trim():'';
+  var plano=texto.split('USD')[0].trim();
+  var mensagem='Olá NJITE STUDIO! Quero comprar este plano: '+plano+' USD. Como faço o pagamento?';
+  botoes[i].href='https://wa.me/'+numero+'?text='+encodeURIComponent(mensagem);
+  botoes[i].target='_blank';
+ }
+}
 </script></body></html>

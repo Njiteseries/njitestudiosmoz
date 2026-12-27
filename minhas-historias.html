@@ -58,4 +58,11 @@ function mostrar(){
 }
 mostrar();
 </script>
-</body></html>
+<script>
+var menu=document.querySelector('.menu');
+if(menu){
+ menu.innerHTML='<a href="index.html">Início</a><a href="criar.html">Criar</a><a href="personagens.html">Personagens</a><a href="minhas-historias.html">Histórias</a><a href="planos.html">Planos</a><a href="conta.html">Conta</a>';
+ var links=menu.querySelectorAll('a');
+ for(var i=0;i<links.length;i++)links[i].style.fontSize='13px';
+}
+</script></body></html>

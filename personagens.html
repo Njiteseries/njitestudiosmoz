@@ -1,11 +1,22 @@
 <script>
-var personagem=new URLSearchParams(location.search).get('personagem');
-if(personagem){
- var campos=document.querySelectorAll('input,textarea');
- for(var i=0;i<campos.length;i++){
-  if((campos[i].placeholder||'').toLowerCase().indexOf('personagens')>=0){
-   campos[i].value=personagem; break;
+document.addEventListener('click',function(e){
+ var card=e.target.closest('a,button,.card');
+ if(!card)return;
+ var texto=(card.innerText||'').trim();
+ if(!texto||texto.indexOf('Ver Planos')>=0)return;
+ var nome=texto.split('\n')[0].trim();
+ var titulos=document.querySelectorAll('h2');
+ var tipo='Pessoas';
+ for(var i=0;i<titulos.length;i++){
+  if(titulos[i].compareDocumentPosition(card)&4){
+   var t=titulos[i].innerText;
+   if(t.indexOf('Frutas')>=0)tipo='Frutas';
+   if(t.indexOf('Pessoas')>=0)tipo='Pessoas';
+   if(t.indexOf('Animais')>=0)tipo='Animais';
+   if(t.indexOf('Objectos')>=0)tipo='Objectos';
   }
  }
-}
+ e.preventDefault();
+ location.href='criar.html?tipo='+encodeURIComponent(tipo)+'&personagem='+encodeURIComponent(nome);
+});
 </script>

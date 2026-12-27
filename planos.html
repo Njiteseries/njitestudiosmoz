@@ -93,4 +93,33 @@ for(var i=0;i<botoes.length;i++){
   botoes[i].target='_blank';
  }
 }
+</script><script>
+(function(){
+ var dados=[
+  ['Básico','14.99','4 vídeos de 15 segundos<br>1 episódio por dia durante 1 dia<br>20 personagens prontas'],
+  ['Criador','89.99','28 vídeos de 15 segundos<br>1 episódio por dia durante 7 dias<br>60 personagens prontas'],
+  ['Pro','329.99','120 vídeos de 15 segundos<br>1 episódio por dia durante 30 dias<br>Mais de 200 personagens prontas'],
+  ['1 Episódio Extra','17.99','4 vídeos de 15 segundos'],
+  ['3 Episódios Extra','47.99','12 vídeos de 15 segundos'],
+  ['10 Episódios Extra','139.99','40 vídeos de 15 segundos']
+ ];
+ var cards=document.querySelectorAll('.card');
+ cards.forEach(function(card){
+  var titulo=card.querySelector('h2').textContent.trim();
+  dados.forEach(function(d){
+   if(titulo.indexOf(d[0])===0){
+    card.querySelector('.preco').textContent=d[1]+' USD';
+    var ps=card.querySelectorAll('p');
+    ps.forEach(function(p){ if(!p.classList.contains('preco')) p.innerHTML=d[2]; });
+    var btn=card.querySelector('button,a');
+    if(btn){
+     btn.removeAttribute('href');
+     btn.removeAttribute('target');
+     btn.textContent='Comprar';
+     btn.onclick=function(){ comprar(titulo,d[1]); };
+    }
+   }
+  });
+ });
+})();
 </script></body></html>

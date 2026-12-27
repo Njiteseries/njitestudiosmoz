@@ -47,4 +47,16 @@ document.getElementById('preco').textContent=preco+' USD';
 var mensagem='Olá NJITE STUDIO! Paguei o plano '+plano+' ('+preco+' USD). Segue o meu comprovativo. O e-mail da minha conta é: ';
 document.getElementById('whatsapp').href='https://wa.me/258876447578?text='+encodeURIComponent(mensagem);
 </script>
-</body></html>
+<script>
+var menu=document.querySelector('.menu');
+if(!menu){
+ menu=document.createElement('div');
+ document.body.appendChild(menu);
+}
+menu.className='menu';
+menu.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px 5px;z-index:99;box-sizing:border-box';
+menu.innerHTML='<a href="index.html">Início</a><a href="criar.html">Criar</a><a href="personagens.html">Personagens</a><a href="minhas-historias.html">Histórias</a><a href="planos.html">Planos</a><a href="conta.html">Conta</a>';
+var links=menu.querySelectorAll('a');
+for(var i=0;i<links.length;i++){links[i].style.color='#fff';links[i].style.textDecoration='none';links[i].style.fontSize='12px';}
+document.body.style.paddingBottom='80px';
+</script></body></html>
